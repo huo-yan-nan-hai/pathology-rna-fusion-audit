@@ -1,0 +1,20 @@
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccrc}
+\toprule
+$H1$ / Base & Score / RNA & Base loss & RNA loss & $\Delta$Brier [95\% CI] & RG \\
+\midrule
+\multicolumn{6}{l}{\textit{Panel A: TCGA-CRC MSI ($n{=}328$), 20\% budget, H\&E entropy, re-ranked bootstrap}} \\
+P2 (Platt) & P2 $R1$ & 0.0879 & 0.0562 & +0.0196 [+0.0082, +0.0299] & 81.8\% \\
+P2 (Platt) & $R_{2000}$ & 0.0879 & 0.0484 & +0.0222 [+0.0109, +0.0329] & 76.1\% \\
+P6 (bal.) & P2 $R1$ & 0.0896 & 0.0562 & +0.0036 [-0.0075, +0.0154] & 31.0\% \\
+P6 (bal.) & $R_{2000}$ & 0.0896 & 0.0484 & +0.0045 [-0.0069, +0.0164] & 30.9\% \\
+\midrule
+\multicolumn{6}{l}{\textit{Panel B: TCGA-UCEC MSI ($n{=}136$), 20\% budget, unselected controls (target $R_{2000}$)}} \\
+Raw $H1$ & Entropy & 0.2039 & 0.0723 & +0.0203 [+0.0089, +0.0364] & 35.3\% \\
+Raw $H1$ & Pos. prob. & 0.2039 & 0.0723 & +0.0426 [+0.0276, +0.0568] & 52.2\% \\
+Const. prev. & Raw $H1$ ent. & 0.1876 & 0.0723 & +0.0400 [+0.0220, +0.0561] & 54.6\% \\
+Const. prev. & Raw $H1$ prob. & 0.1876 & 0.0723 & +0.0284 [+0.0101, +0.0449] & 44.5\% \\
+Platt $H1^\ddagger$ & Entropy & 0.1947 & 0.0723 & +0.0152 [-0.0017, +0.0321] & 32.3\% \\
+Platt $H1^\ddagger$ & Pos. prob. & 0.1947 & 0.0723 & +0.0245 [+0.0026, +0.0392] & 39.9\% \\
+\bottomrule
+\end{tabular}}
