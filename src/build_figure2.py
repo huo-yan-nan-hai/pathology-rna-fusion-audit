@@ -221,17 +221,8 @@ for ax in [ax1, ax2, ax3]:
     ax.spines["left"].set_color("#666666")
     ax.spines["bottom"].set_color("#666666")
 
-fig.text(
-    0.175, 0.028,
-    "Positive cells (red) indicate lower fusion loss than the RNA-only reference; negative cells (blue) indicate higher loss. Heatmap clipped at ±80%; exact values shown.\n"
-    "TCGA Stk / Res = fold-matched late-stacking and ridge-residual H1 + R1_2000 controls, fit on the same fold's inner_val; outer_test was untouched and no other-fold OOF was reused. CPTAC Stk / Res are the corresponding source-fitted combiners forwarded unchanged, with no target refit. Stars use two-sided Holm-18 p-values.\n"
-    "LUAD-TMB nominal gains (6.1% / 6.0%) do not survive Holm correction; patient-pairing calibration and shuffled-H1 intervals cross zero. CPTAC outcomes had prior exposure (exploratory only).\n"
-    "UCEC R1_rank lowers Brier vs matched expr (0.145 → 0.080; R1_2000 0.164), raises specificity (37/48 → 48/48), yet cuts 0.5 sensitivity (15/16 → 10/16); exact 95% Clopper–Pearson CIs.",
-    fontsize=6.1, linespacing=1.35, color="#333333",
-)
-fig.suptitle("Pan-cancer multimodal necessity audit with full-RNA fusion controls and shift diagnostics", x=0.175, y=0.975, ha="left", fontsize=10.3, fontweight="bold")
-
 plt.rcParams["svg.hashsalt"] = "p5-pan-cancer-figure2"
+plt.rcParams["svg.fonttype"] = "none"
 for ext_name in ("png", "pdf", "svg"):
     p = OUT / f"pan_cancer_necessity_pub_v2.{ext_name}"
     if ext_name == "png":

@@ -2,7 +2,7 @@
 
 Public reproducibility package and audit scripts for:
 
-> **When is pathology-transcriptomics fusion necessary? A six-cancer audit of full-capacity RNA baselines, cross-cohort operating-point shift, and protocol-sensitive selective RNA acquisition**  
+> **When is pathology-transcriptomics fusion necessary? A six-cancer audit of RNA baselines, threshold shift, and triage**  
 > Yibo Zhang, Weijun Pan, Kaixiang Sun, Yasi Zou, Heng Yang, Liang Zhao*, Dexing Zhong*, and Yanqing Ding*
 
 ## Overview
