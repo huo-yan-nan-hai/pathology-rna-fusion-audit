@@ -105,7 +105,7 @@ def disp_unselected(value) -> str:
 
 def disp_reference(value) -> str:
     return {
-        "R1_2000_cal": "R2000 cal.",
+        "R1_2000_cal": r"$R_{2000}^{\mathrm{in\text{-}cal}}$ (inner\_val)",
         "H1_shuffled_plus_R1_2000_same_method": "Shuffled H1 control",
     }.get(str(value), str(value))
 
@@ -424,23 +424,23 @@ parts = [r"\documentclass[unnumsec,webpdf,contemporary,large]{oup-authoring-temp
          r"\begin{center}\Large\bfseries Supplementary Tables\end{center}",
          r"\medskip"]
 parts.append(make_longtable(
-    "Table S1. Family A: 36 truncated-view fusion comparisons versus the full-capacity RNA baseline. Zero-crossing p-values use add-one Monte Carlo limits; Holm upper limits use m=36.",
+    r"Table S1. Family A: 36 truncated-view fusion comparisons versus the full-capacity RNA baseline. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Family A ($m=36$) Holm upper limits are $<0.0036$ one-sided and $<0.0072$ two-sided.",
      ["Cancer", "Endpt", "N", "Met.", "Model", "$R_{2000}$", "Model loss", "Gain", "Rel. gain", r"95\% CI", "$p_{sup}$", "Holm sup.", "$p_{two}$", "Holm two-sided"],
     s1_rows, [0.060,0.050,0.035,0.050,0.065,0.065,0.070,0.060,0.060,0.125,0.055,0.070,0.055,0.105]))
 parts.append(make_longtable(
-    "Table S2A. Family B: 18 fold-matched full-RNA combiner comparisons. Zero-crossing p-values use add-one Monte Carlo limits; Holm upper limits use m=18.",
+    r"Table S2A. Family B: 18 fold-matched full-RNA combiner comparisons. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Family B ($m=18$) Holm upper limits are $<0.0018$ one-sided and $<0.0036$ two-sided.",
      ["Cancer", "Endpt", "N", "Met.", "Model", "$R_{2000}$", "Model loss", "Gain", r"95\% CI", "$p_{sup}$", "Holm sup.", "$p_{two}$", "Holm two-sided"],
     s2a_rows, [0.060,0.050,0.035,0.050,0.080,0.070,0.075,0.060,0.140,0.055,0.070,0.055,0.100]))
 parts.append(make_longtable(
-    "Table S2B. Fixed 50/50, calibrated RNA, learned combiners, and outer-fold oracle diagnostics across all nine TCGA endpoints.",
-     ["Cancer", "Endpt", "n", "Metric", "$R_{2000}$", "Fixed 50/50", "$R_{2000}^{cal}$", "Stack", "Resid", "Oracle loss", "Oracle $w_{H1}$", "Oracle rel. gain", "Fixed-50 rel. gain"],
+    r"Table S2B. Fixed 50/50, cross-fold OOF-recalibrated RNA ($R_{2000}^{\mathrm{OOF\text{-}cal}}$, fitted on other outer folds' OOF predictions), learned combiners, and fixed-weight convex-blend oracle diagnostics (101-point grid, step 0.01) across all nine TCGA endpoints.",
+     ["Cancer", "Endpt", "n", "Metric", "$R_{2000}$", "Fixed 50/50", r"$R_{2000}^{\mathrm{OOF\text{-}cal}}$", "Stack", "Resid", "Oracle loss", "Oracle $w_{H1}$", "Oracle rel. gain", "Fixed-50 rel. gain"],
     s2b_rows, [0.055,0.055,0.035,0.055,0.070,0.070,0.075,0.065,0.065,0.070,0.070,0.095,0.100]))
 parts.append(make_longtable(
     "Table S2C. Post-hoc nonlinear full-RNA sensitivity analysis for KIRC Grade and LUAD TMB. $F2_{2000}$ and $F3_{2000}$ are compared with $R_{2000}$; Stack, Resid, and Oracle are frozen contextual comparators and are not part of the independent Holm-4 family. " + BOOTSTRAP_NOTE,
     ["Endpoint", "Model", "$R_{2000}$", "Model loss", "Gain / rel. gain", r"95\% CI", "$p_{sup}$", "Holm-4 sup.", "$p_{two}$", "Holm-4 two-sided", "Stack", "Resid", "Oracle loss (rel. gain)"],
     s2c_rows, [0.155,0.065,0.070,0.075,0.105,0.125,0.060,0.080,0.060,0.095,0.070,0.070,0.105]))
 parts.append(make_longtable(
-    "Table S3A. LUAD-TMB patient-pairing negative-control comparisons.",
+    r"Table S3A. LUAD-TMB patient-pairing negative-control comparisons ($R_{2000}^{\mathrm{in\text{-}cal}}$ denotes strictly same-fold \texttt{inner\_val} linear recalibration).",
      ["Method", "Reference", "n", "Reference loss", "Method loss", "Gain", r"95\% CI", "Perm. n", "Shuffled loss range"],
     s3a_rows, [0.090,0.180,0.045,0.105,0.105,0.090,0.160,0.090,0.120]))
 parts.append(make_longtable(

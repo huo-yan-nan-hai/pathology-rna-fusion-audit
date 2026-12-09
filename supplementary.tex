@@ -36,7 +36,7 @@
 
 \clearpage
 \begin{landscape}
-\noindent\textbf{Table S1. Family A: 36 truncated-view fusion comparisons versus the full-capacity RNA baseline. Zero-crossing p-values use add-one Monte Carlo limits; Holm upper limits use m=36.}
+\noindent\textbf{Table S1. Family A: 36 truncated-view fusion comparisons versus the full-capacity RNA baseline. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Family A ($m=36$) Holm upper limits are $<0.0036$ one-sided and $<0.0072$ two-sided.}
 \par\smallskip
 \scriptsize
 \setlength{\tabcolsep}{1pt}
@@ -88,7 +88,7 @@ KIRC & TMB & 381 & MSE & F4 & 0.1761 & 0.1922 & -0.0161 & -9.1\% & [-0.0326, +0.
 
 \clearpage
 \begin{landscape}
-\noindent\textbf{Table S2A. Family B: 18 fold-matched full-RNA combiner comparisons. Zero-crossing p-values use add-one Monte Carlo limits; Holm upper limits use m=18.}
+\noindent\textbf{Table S2A. Family B: 18 fold-matched full-RNA combiner comparisons. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Family B ($m=18$) Holm upper limits are $<0.0018$ one-sided and $<0.0036$ two-sided.}
 \par\smallskip
 \scriptsize
 \setlength{\tabcolsep}{1pt}
@@ -122,7 +122,7 @@ KIRC & TMB & 381 & MSE & Resid-2000 & 0.1761 & 0.1773 & -0.0012 & [-0.0040, +0.0
 
 \clearpage
 \begin{landscape}
-\noindent\textbf{Table S2B. Fixed 50/50, calibrated RNA, learned combiners, and outer-fold oracle diagnostics across all nine TCGA endpoints.}
+\noindent\textbf{Table S2B. Fixed 50/50, cross-fold OOF-recalibrated RNA ($R_{2000}^{\mathrm{OOF\text{-}cal}}$, fitted on other outer folds' OOF predictions), learned combiners, and fixed-weight convex-blend oracle diagnostics (101-point grid, step 0.01) across all nine TCGA endpoints.}
 \par\smallskip
 \scriptsize
 \setlength{\tabcolsep}{1pt}
@@ -130,7 +130,7 @@ KIRC & TMB & 381 & MSE & Resid-2000 & 0.1761 & 0.1773 & -0.0012 & [-0.0040, +0.0
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.056\textwidth}>{\raggedright\arraybackslash}p{0.056\textwidth}>{\raggedright\arraybackslash}p{0.036\textwidth}>{\raggedright\arraybackslash}p{0.056\textwidth}>{\raggedright\arraybackslash}p{0.072\textwidth}>{\raggedright\arraybackslash}p{0.072\textwidth}>{\raggedright\arraybackslash}p{0.077\textwidth}>{\raggedright\arraybackslash}p{0.066\textwidth}>{\raggedright\arraybackslash}p{0.066\textwidth}>{\raggedright\arraybackslash}p{0.072\textwidth}>{\raggedright\arraybackslash}p{0.072\textwidth}>{\raggedright\arraybackslash}p{0.097\textwidth}>{\raggedright\arraybackslash}p{0.102\textwidth}@{}}
 \toprule
-\textbf{Cancer} & \textbf{Endpt} & \textbf{n} & \textbf{Metric} & \textbf{$R_{2000}$} & \textbf{Fixed 50/50} & \textbf{$R_{2000}^{cal}$} & \textbf{Stack} & \textbf{Resid} & \textbf{Oracle loss} & \textbf{Oracle $w_{H1}$} & \textbf{Oracle rel. gain} & \textbf{Fixed-50 rel. gain} \\
+\textbf{Cancer} & \textbf{Endpt} & \textbf{n} & \textbf{Metric} & \textbf{$R_{2000}$} & \textbf{Fixed 50/50} & \textbf{$R_{2000}^{\mathrm{OOF\text{-}cal}}$} & \textbf{Stack} & \textbf{Resid} & \textbf{Oracle loss} & \textbf{Oracle $w_{H1}$} & \textbf{Oracle rel. gain} & \textbf{Fixed-50 rel. gain} \\
 \midrule
 CRC & MSI & 328 & Brier & 0.0484 & 0.0559 & 0.0523 & 0.0492 & 0.0558 & 0.0479 & 0.10 & +1.0\% & -15.6\% \\
 UCEC & MSI & 136 & Brier & 0.0723 & 0.0867 & 0.0785 & 0.0739 & 0.0835 & 0.0723 & 0.00 & +0.0\% & -19.9\% \\
@@ -167,7 +167,7 @@ LUAD TMB (MSE\_log1p, n=458) & F3\_2000 & 0.4947 & 0.5160 & -0.0212 / -4.3\% & [
 
 \clearpage
 \begin{landscape}
-\noindent\textbf{Table S3A. LUAD-TMB patient-pairing negative-control comparisons.}
+\noindent\textbf{Table S3A. LUAD-TMB patient-pairing negative-control comparisons ($R_{2000}^{\mathrm{in\text{-}cal}}$ denotes strictly same-fold \texttt{inner\_val} linear recalibration).}
 \par\smallskip
 \scriptsize
 \setlength{\tabcolsep}{1pt}
@@ -177,9 +177,9 @@ LUAD TMB (MSE\_log1p, n=458) & F3\_2000 & 0.4947 & 0.5160 & -0.0212 / -4.3\% & [
 \toprule
 \textbf{Method} & \textbf{Reference} & \textbf{n} & \textbf{Reference loss} & \textbf{Method loss} & \textbf{Gain} & \textbf{95\% CI} & \textbf{Perm. n} & \textbf{Shuffled loss range} \\
 \midrule
-Stack-2000 & R2000 cal. & 458 & 0.4892 & 0.4644 & +0.0248 & [-0.0079, +0.0568] & 0 & -- \\
+Stack-2000 & \$R\_\{2000\}^\{\textbackslash{}mathrm\{in\textbackslash{}text\{-\}cal\}\}\$ (inner\textbackslash{}\_val) & 458 & 0.4892 & 0.4644 & +0.0248 & [-0.0079, +0.0568] & 0 & -- \\
 Stack-2000 & Shuffled H1 control & 458 & 0.4929 & 0.4644 & +0.0285 & [-0.0007, +0.0578] & 100 & [0.4905, 0.4954] \\
-Resid-2000 & R2000 cal. & 458 & 0.4892 & 0.4653 & +0.0239 & [-0.0055, +0.0534] & 0 & -- \\
+Resid-2000 & \$R\_\{2000\}^\{\textbackslash{}mathrm\{in\textbackslash{}text\{-\}cal\}\}\$ (inner\textbackslash{}\_val) & 458 & 0.4892 & 0.4653 & +0.0239 & [-0.0055, +0.0534] & 0 & -- \\
 Resid-2000 & Shuffled H1 control & 458 & 0.4919 & 0.4653 & +0.0267 & [-0.0005, +0.0542] & 100 & [0.4874, 0.4965] \\
 \bottomrule
 \end{tabular}}
