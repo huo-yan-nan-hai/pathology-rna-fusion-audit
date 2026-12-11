@@ -89,16 +89,15 @@ def draw_smooth_path(pts, color="#64748B", lw=1.25, arrow=False, z=3):
         )
 
 # ------------------------------------------------------------------
-# Column Headers (uniform typography across A, B, C)
+# Column Headers (centered above each column, unified 15 pt Bold)
 # ------------------------------------------------------------------
 headers = [
-    (1.5,  "A", "Cohorts & inputs",          COL_A["title"]),
-    (35.8, "B", "Fusion necessity audit",    COL_B["title"]),
-    (70.2, "C", "External shift & RNA triage", COL_C["title"]),
+    (1.5  + 28.6 / 2.0, "A   Cohorts & inputs",            COL_A["title"]),
+    (35.8 + 28.6 / 2.0, "B   Fusion necessity audit",      COL_B["title"]),
+    (70.2 + 28.4 / 2.0, "C   External shift & RNA triage", COL_C["title"]),
 ]
-for hx, letter, label, color in headers:
-    ax.text(hx, 42.7, letter, fontsize=13.5, fontweight="bold", color=color, va="center", ha="left")
-    ax.text(hx + 2.35, 42.7, label, fontsize=11.4, fontweight="bold", color=color, va="center", ha="left")
+for hx, label, color in headers:
+    ax.text(hx, 42.65, label, fontsize=15.0, fontweight="bold", color=color, va="center", ha="center")
 
 # ------------------------------------------------------------------
 # COLUMN A: Cohorts & inputs (x = 1.5, w = 28.6)
@@ -158,11 +157,11 @@ for cy, title, lines, icon in a_cards:
                     facecolor=shades[r_i][c_i], edgecolor="#3B6E9C", lw=0.65, zorder=4
                 ))
 
-    # Card text (uniform hierarchy)
-    tx = ax_x + 8.1
-    ax.text(tx, cy + ch - 2.35, title, fontsize=9.8, fontweight="bold", color=COL_A["title"], va="center", ha="left", zorder=4)
-    ax.text(tx, cy + ch - 5.25, lines[0], fontsize=8.3, color="#1E293B", va="center", ha="left", zorder=4)
-    ax.text(tx, cy + ch - 7.75, lines[1], fontsize=8.3, color="#1E293B", va="center", ha="left", zorder=4)
+    # Card text (centered in right text zone, unified 11.5 pt / 10.5 pt hierarchy)
+    tx_mid = ax_x + 6.9 + (ax_w - 6.9) / 2.0
+    ax.text(tx_mid, cy + ch - 2.35, title,    fontsize=11.5, fontweight="bold", color=COL_A["title"], va="center", ha="center", zorder=4)
+    ax.text(tx_mid, cy + ch - 5.25, lines[0], fontsize=10.5, color="#1E293B", va="center", ha="center", zorder=4)
+    ax.text(tx_mid, cy + ch - 7.65, lines[1], fontsize=10.5, color="#1E293B", va="center", ha="center", zorder=4)
 
 # Subtle internal connector inside Column A (A1 TCGA cohorts -> A2/A3 modalities)
 ax.annotate("", xy=(ax_x + 3.45, 28.45), xytext=(ax_x + 3.45, 29.8),
@@ -172,7 +171,7 @@ ax.plot([ax_x + 3.45, ax_x + 3.45], [16.85, 18.2], color=COL_A["line"], lw=1.15,
 # Footer pill A (y = 1.4, h = 3.5)
 draw_rounded_box(ax_x, 1.4, ax_w, 3.5, "white", COL_A["border"], lw=1.05, r=0.9)
 ax.text(ax_x + ax_w / 2.0, 3.15, "5 outer folds × 3 seeds · train-only scaling",
-        fontsize=8.0, color="#334155", va="center", ha="center", zorder=4)
+        fontsize=11.0, color="#334155", va="center", ha="center", zorder=4)
 
 # ------------------------------------------------------------------
 # COLUMN B: Fusion necessity audit (x = 35.8, w = 28.6)
@@ -189,20 +188,20 @@ b_cards = [
 for cy, ch, title, badge, lines in b_cards:
     draw_rounded_box(bx_x, cy, bx_w, ch, COL_B["fill"], COL_B["border"], lw=1.15, r=1.0)
     # Top-right result badge pill
-    bw, bh = 8.4, 2.25
-    draw_rounded_box(bx_x + bx_w - bw - 0.95, cy + ch - bh - 0.9, bw, bh, COL_B["badge_bg"], COL_B["border"], lw=0.8, r=0.85, z=3)
-    ax.text(bx_x + bx_w - bw / 2.0 - 0.95, cy + ch - bh / 2.0 - 0.9, badge,
-            fontsize=7.6, fontweight="bold", color=COL_B["badge_txt"], va="center", ha="center", zorder=4)
+    bw, bh = 8.2, 2.35
+    draw_rounded_box(bx_x + bx_w - bw - 0.65, cy + ch - bh - 0.85, bw, bh, COL_B["badge_bg"], COL_B["border"], lw=0.8, r=0.85, z=3)
+    ax.text(bx_x + bx_w - bw / 2.0 - 0.65, cy + ch - bh / 2.0 - 0.85, badge,
+            fontsize=10.0, fontweight="bold", color=COL_B["badge_txt"], va="center", ha="center", zorder=4)
     # Title + 3 uniform body lines
-    tx = bx_x + 1.35
-    ax.text(tx, cy + ch - 2.05, title, fontsize=9.8, fontweight="bold", color=COL_B["title"], va="center", ha="left", zorder=4)
+    tx = bx_x + 0.90
+    ax.text(tx, cy + ch - 2.02, title, fontsize=11.5, fontweight="bold", color=COL_B["title"], va="center", ha="left", zorder=4)
     for idx, line in enumerate(lines):
-        ax.text(tx, cy + ch - 4.55 - idx * 2.15, line, fontsize=8.2, color="#1E293B", va="center", ha="left", zorder=4)
+        ax.text(tx, cy + ch - 4.55 - idx * 2.15, line, fontsize=10.5, color="#1E293B", va="center", ha="left", zorder=4)
 
 # Footer pill B (aligned flush with A)
 draw_rounded_box(bx_x, 1.4, bx_w, 3.5, "white", COL_B["border"], lw=1.05, r=0.9)
 ax.text(bx_x + bx_w / 2.0, 3.15, "10,000 paired bootstraps · Holm control",
-        fontsize=8.0, color="#334155", va="center", ha="center", zorder=4)
+        fontsize=11.0, color="#334155", va="center", ha="center", zorder=4)
 
 # ------------------------------------------------------------------
 # COLUMN C: External shift & RNA triage (x = 70.2, w = 28.4)
@@ -212,8 +211,8 @@ cx_x, cx_w = 70.2, 28.4
 # Card C1: Frozen external transfer (y = 24.0, h = 16.0)
 c1_y, c1_h = 24.0, 16.0
 draw_rounded_box(cx_x, c1_y, cx_w, c1_h, COL_C["fill"], COL_C["border"], lw=1.15, r=1.0)
-ax.text(cx_x + 1.45, c1_y + c1_h - 2.35, "Frozen external transfer",
-        fontsize=9.8, fontweight="bold", color=COL_C["title"], va="center", ha="left", zorder=4)
+ax.text(cx_x + cx_w / 2.0, c1_y + c1_h - 2.15, "Frozen external transfer",
+        fontsize=11.5, fontweight="bold", color=COL_C["title"], va="center", ha="center", zorder=4)
 c1_lines = [
     "Exploratory CPTAC-COAD",
     "& CPTAC-UCEC",
@@ -221,12 +220,12 @@ c1_lines = [
     "Ranking & Brier decouple",
     "from 0.5-threshold recall",
 ]
-c1_ys = [c1_y + 10.9, c1_y + 8.9, c1_y + 6.4, c1_y + 3.9, c1_y + 1.9]
+c1_ys = [c1_y + 11.15, c1_y + 9.20, c1_y + 6.75, c1_y + 4.35, c1_y + 2.35]
 for ly, txt in zip(c1_ys, c1_lines):
-    ax.text(cx_x + 1.45, ly, txt, fontsize=8.2, color="#1E293B", va="center", ha="left", zorder=4)
+    ax.text(cx_x + 1.20, ly, txt, fontsize=10.5, color="#1E293B", va="center", ha="left", zorder=4)
 
 # Minimalist two-bell density-shift curve icon on right side of C1
-gx0, gy0, gw, gh = cx_x + 17.8, c1_y + 3.7, 9.2, 7.6
+gx0, gy0, gw, gh = cx_x + 18.1, c1_y + 3.6, 9.0, 7.5
 xs = np.linspace(0, 1, 140)
 bell1 = np.exp(-0.5 * ((xs - 0.36) / 0.13) ** 2)
 bell2 = 0.80 * np.exp(-0.5 * ((xs - 0.66) / 0.14) ** 2)
@@ -237,37 +236,37 @@ ax.plot(gx0 + xs * gw, gy0 + bell2 * gh, color="#944C16", lw=1.35, zorder=4)
 ax.plot([gx0, gx0 + gw], [gy0, gy0], color="#8C5A32", lw=1.0, zorder=5)
 # Vertical dashed 0.5 threshold line
 ax.plot([gx0 + 0.50 * gw, gx0 + 0.50 * gw], [gy0, gy0 + gh * 1.08], color="#944C16", lw=1.15, ls="--", zorder=5)
-ax.text(gx0 + 0.50 * gw, gy0 - 1.35, "0.5", fontsize=8.1, fontweight="bold", color=COL_C["title"], va="center", ha="center", zorder=5)
+ax.text(gx0 + 0.50 * gw, gy0 - 1.45, "0.5", fontsize=10.0, fontweight="bold", color=COL_C["title"], va="center", ha="center", zorder=5)
 
 # Card C2: Selective RNA acquisition (y = 6.6, h = 15.8) — bottom edge aligned with A3 & B3!
 c2_y, c2_h = 6.6, 15.8
 draw_rounded_box(cx_x, c2_y, cx_w, c2_h, COL_C["fill"], COL_C["border"], lw=1.15, r=1.0)
-ax.text(cx_x + 1.45, c2_y + c2_h - 2.3, "Selective RNA acquisition",
-        fontsize=9.8, fontweight="bold", color=COL_C["title"], va="center", ha="left", zorder=4)
-ax.text(cx_x + 1.45, c2_y + c2_h - 5.1, "Rank patients by H&E uncertainty",
-        fontsize=8.2, color="#1E293B", va="center", ha="left", zorder=4)
-ax.text(cx_x + 1.45, c2_y + c2_h - 7.35, "Fixed 20% / 30% sequencing budget",
-        fontsize=8.2, color="#1E293B", va="center", ha="left", zorder=4)
+ax.text(cx_x + cx_w / 2.0, c2_y + c2_h - 2.2, "Selective RNA acquisition",
+        fontsize=11.5, fontweight="bold", color=COL_C["title"], va="center", ha="center", zorder=4)
+ax.text(cx_x + cx_w / 2.0, c2_y + c2_h - 5.0, "Rank patients by H&E uncertainty",
+        fontsize=10.5, color="#1E293B", va="center", ha="center", zorder=4)
+ax.text(cx_x + cx_w / 2.0, c2_y + c2_h - 7.3, "Fixed 20% / 30% sequencing budget",
+        fontsize=10.5, color="#1E293B", va="center", ha="center", zorder=4)
 
 # Clean branching decision tree inside C2
 mid_x = cx_x + cx_w / 2.0
-left_pill_x, pill_w, pill_h, pill_y = cx_x + 1.35, 12.1, 3.05, c2_y + 1.45
-right_pill_x = cx_x + cx_w - pill_w - 1.35
-draw_smooth_path([(mid_x, c2_y + 7.2), (mid_x, c2_y + 5.75), (left_pill_x + pill_w / 2.0, c2_y + 5.75), (left_pill_x + pill_w / 2.0, pill_y + pill_h + 0.1)], color="#9E6230", lw=1.2, arrow=True, z=4)
-draw_smooth_path([(mid_x, c2_y + 7.2), (mid_x, c2_y + 5.75), (right_pill_x + pill_w / 2.0, c2_y + 5.75), (right_pill_x + pill_w / 2.0, pill_y + pill_h + 0.1)], color="#9E6230", lw=1.2, arrow=True, z=4)
+left_pill_x, pill_w, pill_h, pill_y = cx_x + 1.25, 12.25, 3.05, c2_y + 1.45
+right_pill_x = cx_x + cx_w - pill_w - 1.25
+draw_smooth_path([(mid_x, c2_y + 7.15), (mid_x, c2_y + 5.75), (left_pill_x + pill_w / 2.0, c2_y + 5.75), (left_pill_x + pill_w / 2.0, pill_y + pill_h + 0.1)], color="#9E6230", lw=1.2, arrow=True, z=4)
+draw_smooth_path([(mid_x, c2_y + 7.15), (mid_x, c2_y + 5.75), (right_pill_x + pill_w / 2.0, c2_y + 5.75), (right_pill_x + pill_w / 2.0, pill_y + pill_h + 0.1)], color="#9E6230", lw=1.2, arrow=True, z=4)
 
 draw_rounded_box(left_pill_x, pill_y, pill_w, pill_h, COL_C["inner_bg"], COL_C["border"], lw=1.0, r=0.85, z=3)
 ax.text(left_pill_x + pill_w / 2.0, pill_y + pill_h / 2.0, "Selected → Bulk RNA",
-        fontsize=8.1, fontweight="bold", color=COL_C["title"], va="center", ha="center", zorder=4)
+        fontsize=10.0, fontweight="bold", color=COL_C["title"], va="center", ha="center", zorder=4)
 
 draw_rounded_box(right_pill_x, pill_y, pill_w, pill_h, COL_C["inner_bg"], COL_C["border"], lw=1.0, r=0.85, z=3)
 ax.text(right_pill_x + pill_w / 2.0, pill_y + pill_h / 2.0, "Others → H&E only",
-        fontsize=8.1, fontweight="bold", color=COL_C["title"], va="center", ha="center", zorder=4)
+        fontsize=10.0, fontweight="bold", color=COL_C["title"], va="center", ha="center", zorder=4)
 
 # Footer pill C (aligned flush with A & B!)
 draw_rounded_box(cx_x, 1.4, cx_w, 3.5, "white", COL_C["border"], lw=1.05, r=0.9)
 ax.text(cx_x + cx_w / 2.0, 3.15, "Exploratory external · protocol-sensitive",
-        fontsize=8.0, color="#334155", va="center", ha="center", zorder=4)
+        fontsize=11.0, color="#334155", va="center", ha="center", zorder=4)
 
 # ------------------------------------------------------------------
 # ACCURATE SYMMETRIC INTER-COLUMN CONNECTORS
