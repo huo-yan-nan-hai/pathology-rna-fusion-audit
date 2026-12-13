@@ -78,12 +78,13 @@ All three manuscript tracks are regenerated from locked cohort/task-level CSVs i
 │   ├── build_main_tables.py        # Formats LaTeX Tables 1 and 2
 │   ├── build_sha256.py             # Generates SHA256SUMS.txt and provenance hashes
 │   ├── build_supplementary.py      # Generates supplementary.tex and S1-S8 CSVs
+│   ├── make_fig1_overview_refined.py # Generates editable vector Figure 1 (PDF/PNG/SVG)
 │   ├── recompute_primary_stats.py  # Authorized-server primary TCGA recomputation script
 │   └── verify_package_sha256.py    # Verifies every published file against SHA256SUMS.txt
 ├── source_inputs/                  # Locked cohort/task-level aggregate summary CSVs
 ├── reproduced_core_statistics/     # Server-verified aggregate recomputation outputs (72/36/18 rows)
 ├── tables/                         # Generated LaTeX tables and S1-S8 CSVs
-├── figures/                        # Generated Figure 2 (PDF/PNG/SVG)
+├── figures/                        # Generated Figures 1 and 2 (PDF/PNG/SVG)
 └── provenance/                     # Source input SHA-256 provenance table
 ```
 

@@ -2,8 +2,6 @@
 
 \makeatletter
 
-% OUP v1.5 embedded appendix option processor leaves valid class options in the unused list.
-
 \let\@unusedoptionlist\@empty
 
 \makeatother
@@ -11,6 +9,11 @@
 \usepackage{array,booktabs,pdflscape}
 
 \newcommand{\societylogo}{}
+\renewcommand{\figalttext}[1]{\par\smallskip\noindent{\scriptsize\itshape #1}}
+\hypersetup{
+  pdftitle={Supplementary Material: When is pathology-transcriptomics fusion necessary? A six-cancer audit of RNA baselines, threshold shift, and triage},
+  pdfauthor={Yibo Zhang, Weijun Pan, Kaixiang Sun, Yasi Zou, Heng Yang, Liang Zhao, Dexing Zhong, Yanqing Ding}
+}
 
 \begin{document}
 
@@ -30,7 +33,15 @@
 
 \appnotes{ISMB/ECCB 2027 Proceedings supplement}
 
-\begin{center}\Large\bfseries Supplementary Tables\end{center}
+\begin{center}\Large\bfseries Supplementary Tables and Figure\end{center}
+
+\begin{center}\normalsize\bfseries When is pathology--transcriptomics fusion necessary? A six-cancer audit of RNA baselines, threshold shift, and triage\end{center}
+
+\begin{center}\small Yibo Zhang$^{1}$, Weijun Pan$^{2,3}$, Kaixiang Sun$^{3}$, Yasi Zou$^{3}$, Heng Yang$^{3}$, Liang Zhao$^{2,4,*}$, Dexing Zhong$^{1,*}$, and Yanqing Ding$^{2,3,*}$\end{center}
+
+\begin{center}\footnotesize $^1$School of Automation Science and Engineering, Xi'an Jiaotong University, Xi'an, Shaanxi 710049, China; $^2$Department of Pathology, Nanfang Hospital, Southern Medical University, Guangzhou 510515, China; $^3$Chongqing Institute of Advanced Pathology, Jinfeng Laboratory, Chongqing 401329, China; $^4$Department of Pathology and Guangdong Province Key Laboratory of Molecular Tumor Pathology, School of Basic Medical Sciences, Southern Medical University, Guangzhou 510515, China.\end{center}
+
+\begin{center}\footnotesize Correspondence: Yanqing Ding (dyqgz@126.com; primary editorial contact); Liang Zhao (liangsmu@foxmail.com); Dexing Zhong (bell@xjtu.edu.cn).\\Public code and locked summaries: \url{https://github.com/huo-yan-nan-hai/pathology-rna-fusion-audit}\end{center}
 
 \medskip
 
@@ -39,7 +50,7 @@
 \noindent\textbf{Table S1. Family A: 36 truncated-view fusion comparisons versus the full-capacity RNA baseline. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Family A ($m=36$) Holm upper limits are $<0.0036$ one-sided and $<0.0072$ two-sided.}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.058\textwidth}>{\raggedright\arraybackslash}p{0.049\textwidth}>{\raggedright\arraybackslash}p{0.034\textwidth}>{\raggedright\arraybackslash}p{0.049\textwidth}>{\raggedright\arraybackslash}p{0.063\textwidth}>{\raggedright\arraybackslash}p{0.063\textwidth}>{\raggedright\arraybackslash}p{0.068\textwidth}>{\raggedright\arraybackslash}p{0.058\textwidth}>{\raggedright\arraybackslash}p{0.058\textwidth}>{\raggedright\arraybackslash}p{0.122\textwidth}>{\raggedright\arraybackslash}p{0.054\textwidth}>{\raggedright\arraybackslash}p{0.068\textwidth}>{\raggedright\arraybackslash}p{0.054\textwidth}>{\raggedright\arraybackslash}p{0.102\textwidth}@{}}
@@ -91,7 +102,7 @@ KIRC & TMB & 381 & MSE & F4 & 0.1761 & 0.1922 & -0.0161 & -9.1\% & [-0.0326, +0.
 \noindent\textbf{Table S2A. Family B: 18 fold-matched full-RNA combiner comparisons. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Family B ($m=18$) Holm upper limits are $<0.0018$ one-sided and $<0.0036$ two-sided.}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.060\textwidth}>{\raggedright\arraybackslash}p{0.050\textwidth}>{\raggedright\arraybackslash}p{0.035\textwidth}>{\raggedright\arraybackslash}p{0.050\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.060\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.055\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.055\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}@{}}
@@ -125,7 +136,7 @@ KIRC & TMB & 381 & MSE & Resid-2000 & 0.1761 & 0.1773 & -0.0012 & [-0.0040, +0.0
 \noindent\textbf{Table S2B. Fixed 50/50, cross-fold OOF-recalibrated RNA ($R_{2000}^{\mathrm{OOF\text{-}cal}}$, fitted on other outer folds' OOF predictions), learned combiners, and fixed-weight convex-blend oracle diagnostics (101-point grid, step 0.01) across all nine TCGA endpoints.}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.056\textwidth}>{\raggedright\arraybackslash}p{0.056\textwidth}>{\raggedright\arraybackslash}p{0.036\textwidth}>{\raggedright\arraybackslash}p{0.056\textwidth}>{\raggedright\arraybackslash}p{0.072\textwidth}>{\raggedright\arraybackslash}p{0.072\textwidth}>{\raggedright\arraybackslash}p{0.077\textwidth}>{\raggedright\arraybackslash}p{0.066\textwidth}>{\raggedright\arraybackslash}p{0.066\textwidth}>{\raggedright\arraybackslash}p{0.072\textwidth}>{\raggedright\arraybackslash}p{0.072\textwidth}>{\raggedright\arraybackslash}p{0.097\textwidth}>{\raggedright\arraybackslash}p{0.102\textwidth}@{}}
@@ -150,17 +161,17 @@ KIRC & TMB & 381 & MSE & 0.1761 & 0.1768 & 0.1799 & 0.1791 & 0.1773 & 0.1739 & 0
 \noindent\textbf{Table S2C. Post-hoc nonlinear full-RNA sensitivity analysis for KIRC Grade and LUAD TMB. $F2_{2000}$ and $F3_{2000}$ are compared with $R_{2000}$; Stack, Resid, and Oracle are frozen contextual comparators and are not part of the independent Holm-4 family. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Holm upper limits multiply these bounds by family size ($m=20$: $<0.0020$/$<0.0040$; $m=12$: $<0.0012$/$<0.0024$; $m=8$: $<0.0008$/$<0.0016$; $m=4$: $<0.0004$/$<0.0008$).}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.123\textwidth}>{\raggedright\arraybackslash}p{0.052\textwidth}>{\raggedright\arraybackslash}p{0.056\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.083\textwidth}>{\raggedright\arraybackslash}p{0.099\textwidth}>{\raggedright\arraybackslash}p{0.048\textwidth}>{\raggedright\arraybackslash}p{0.063\textwidth}>{\raggedright\arraybackslash}p{0.048\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.056\textwidth}>{\raggedright\arraybackslash}p{0.056\textwidth}>{\raggedright\arraybackslash}p{0.083\textwidth}@{}}
 \toprule
 \textbf{Endpoint} & \textbf{Model} & \textbf{$R_{2000}$} & \textbf{Model loss} & \textbf{Gain / rel. gain} & \textbf{95\% CI} & \textbf{$p_{sup}$} & \textbf{Holm-4 sup.} & \textbf{$p_{two}$} & \textbf{Holm-4 two-sided} & \textbf{Stack} & \textbf{Resid} & \textbf{Oracle loss (rel. gain)} \\
 \midrule
-KIRC GRADE (Brier, n=374) & F2\_2000 & 0.2090 & 0.2039 & +0.0051 / +2.4\% & [-0.0078, +0.0178] & 0.2204 & 0.6612 & 0.4408 & 0.8292 & 0.1985 & 0.1960 & 0.1973 (+5.6\%) \\
-KIRC GRADE (Brier, n=374) & F3\_2000 & 0.2090 & 0.2008 & +0.0082 / +3.9\% & [-0.0063, +0.0225] & 0.1382 & 0.5528 & 0.2764 & 0.8292 & 0.1985 & 0.1960 & 0.1973 (+5.6\%) \\
-LUAD TMB (MSE\_log1p, n=458) & F2\_2000 & 0.4947 & 0.5653 & -0.0706 / -14.3\% & [-0.1251, -0.0185] & 0.9968 & 1.0000 & 0.0064 & 0.0256 & 0.4644 & 0.4653 & 0.4593 (+7.1\%) \\
-LUAD TMB (MSE\_log1p, n=458) & F3\_2000 & 0.4947 & 0.5160 & -0.0212 / -4.3\% & [-0.0653, +0.0239] & 0.8270 & 1.0000 & 0.3460 & 0.8292 & 0.4644 & 0.4653 & 0.4593 (+7.1\%) \\
+KIRC GRADE (Brier, n=374) & F2\_\linebreak[0]2000 & 0.2090 & 0.2039 & +0.0051 / +2.4\% & [-0.0078, +0.0178] & 0.2204 & 0.6612 & 0.4408 & 0.8292 & 0.1985 & 0.1960 & 0.1973 (+5.6\%) \\
+KIRC GRADE (Brier, n=374) & F3\_\linebreak[0]2000 & 0.2090 & 0.2008 & +0.0082 / +3.9\% & [-0.0063, +0.0225] & 0.1382 & 0.5528 & 0.2764 & 0.8292 & 0.1985 & 0.1960 & 0.1973 (+5.6\%) \\
+LUAD TMB (MSE\_\linebreak[0]log1p, n=458) & F2\_\linebreak[0]2000 & 0.4947 & 0.5653 & -0.0706 / -14.3\% & [-0.1251, -0.0185] & 0.9968 & 1.0000 & 0.0064 & 0.0256 & 0.4644 & 0.4653 & 0.4593 (+7.1\%) \\
+LUAD TMB (MSE\_\linebreak[0]log1p, n=458) & F3\_\linebreak[0]2000 & 0.4947 & 0.5160 & -0.0212 / -4.3\% & [-0.0653, +0.0239] & 0.8270 & 1.0000 & 0.3460 & 0.8292 & 0.4644 & 0.4653 & 0.4593 (+7.1\%) \\
 \bottomrule
 \end{tabular}}
 \end{landscape}
@@ -170,16 +181,16 @@ LUAD TMB (MSE\_log1p, n=458) & F3\_2000 & 0.4947 & 0.5160 & -0.0212 / -4.3\% & [
 \noindent\textbf{Table S3A. LUAD-TMB patient-pairing negative-control comparisons ($R_{2000}^{\mathrm{in\text{-}cal}}$ denotes strictly same-fold \texttt{inner\_val} linear recalibration).}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.082\textwidth}>{\raggedright\arraybackslash}p{0.164\textwidth}>{\raggedright\arraybackslash}p{0.041\textwidth}>{\raggedright\arraybackslash}p{0.096\textwidth}>{\raggedright\arraybackslash}p{0.096\textwidth}>{\raggedright\arraybackslash}p{0.082\textwidth}>{\raggedright\arraybackslash}p{0.146\textwidth}>{\raggedright\arraybackslash}p{0.082\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}@{}}
 \toprule
 \textbf{Method} & \textbf{Reference} & \textbf{n} & \textbf{Reference loss} & \textbf{Method loss} & \textbf{Gain} & \textbf{95\% CI} & \textbf{Perm. n} & \textbf{Shuffled loss range} \\
 \midrule
-Stack-2000 & \$R\_\{2000\}^\{\textbackslash{}mathrm\{in\textbackslash{}text\{-\}cal\}\}\$ (inner\textbackslash{}\_val) & 458 & 0.4892 & 0.4644 & +0.0248 & [-0.0079, +0.0568] & 0 & -- \\
+Stack-2000 & $R_{2000}^{\mathrm{in\text{-}cal}}$ (inner\_val) & 458 & 0.4892 & 0.4644 & +0.0248 & [-0.0079, +0.0568] & 0 & -- \\
 Stack-2000 & Shuffled H1 control & 458 & 0.4929 & 0.4644 & +0.0285 & [-0.0007, +0.0578] & 100 & [0.4905, 0.4954] \\
-Resid-2000 & \$R\_\{2000\}^\{\textbackslash{}mathrm\{in\textbackslash{}text\{-\}cal\}\}\$ (inner\textbackslash{}\_val) & 458 & 0.4892 & 0.4653 & +0.0239 & [-0.0055, +0.0534] & 0 & -- \\
+Resid-2000 & $R_{2000}^{\mathrm{in\text{-}cal}}$ (inner\_val) & 458 & 0.4892 & 0.4653 & +0.0239 & [-0.0055, +0.0534] & 0 & -- \\
 Resid-2000 & Shuffled H1 control & 458 & 0.4919 & 0.4653 & +0.0267 & [-0.0005, +0.0542] & 100 & [0.4874, 0.4965] \\
 \bottomrule
 \end{tabular}}
@@ -189,7 +200,7 @@ Resid-2000 & Shuffled H1 control & 458 & 0.4919 & 0.4653 & +0.0267 & [-0.0005, +
 \noindent\textbf{Table S3B. Frozen TCGA combiner results forwarded to CPTAC cohorts.}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.166\textwidth}>{\raggedright\arraybackslash}p{0.078\textwidth}>{\raggedright\arraybackslash}p{0.078\textwidth}>{\raggedright\arraybackslash}p{0.047\textwidth}>{\raggedright\arraybackslash}p{0.104\textwidth}>{\raggedright\arraybackslash}p{0.104\textwidth}>{\raggedright\arraybackslash}p{0.114\textwidth}>{\raggedright\arraybackslash}p{0.104\textwidth}>{\raggedright\arraybackslash}p{0.104\textwidth}@{}}
@@ -208,18 +219,18 @@ CPTAC-exploratory & UCEC & TMB & 64 & 1.8629 & 2.1714 & 1.8534 & 2.0653 & 1.7382
 \noindent\textbf{Table S4A. CPTAC-COAD source-version lineage alignment.}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.230\textwidth}>{\raggedright\arraybackslash}p{0.077\textwidth}>{\raggedright\arraybackslash}p{0.048\textwidth}>{\raggedright\arraybackslash}p{0.067\textwidth}>{\raggedright\arraybackslash}p{0.096\textwidth}>{\raggedright\arraybackslash}p{0.096\textwidth}>{\raggedright\arraybackslash}p{0.144\textwidth}>{\raggedright\arraybackslash}p{0.144\textwidth}@{}}
 \toprule
 \textbf{Source protocol} & \textbf{Model} & \textbf{n} & \textbf{Positives} & \textbf{Brier} & \textbf{AUROC} & \textbf{Sensitivity 0.5} & \textbf{Specificity 0.5} \\
 \midrule
-P6\_main\_table\_protocol & H1 & 328 & 53 & 0.0896 & 0.8596 & 0.5283 & 0.9491 \\
-P6\_main\_table\_protocol & R1 & 328 & 53 & 0.0761 & 0.8785 & 0.5660 & 0.9709 \\
-P6\_balanced\_resampling\_v2 & H1 & 328 & 53 & 0.0854 & 0.8495 & 0.5283 & 0.9709 \\
-P6\_balanced\_resampling\_v2 & R1 & 328 & 53 & 0.0761 & 0.8785 & 0.5660 & 0.9709 \\
-Dedicated\_R1\_2000 & R1\_2000 & 328 & 53 & 0.0484 & 0.9216 & 0.7547 & 0.9855 \\
+P6\_\linebreak[0]main\_\linebreak[0]table\_\linebreak[0]protocol & H1 & 328 & 53 & 0.0896 & 0.8596 & 0.5283 & 0.9491 \\
+P6\_\linebreak[0]main\_\linebreak[0]table\_\linebreak[0]protocol & R1 & 328 & 53 & 0.0761 & 0.8785 & 0.5660 & 0.9709 \\
+P6\_\linebreak[0]balanced\_\linebreak[0]resampling\_\linebreak[0]v2 & H1 & 328 & 53 & 0.0854 & 0.8495 & 0.5283 & 0.9709 \\
+P6\_\linebreak[0]balanced\_\linebreak[0]resampling\_\linebreak[0]v2 & R1 & 328 & 53 & 0.0761 & 0.8785 & 0.5660 & 0.9709 \\
+Dedicated\_\linebreak[0]R1\_\linebreak[0]2000 & R1\_\linebreak[0]2000 & 328 & 53 & 0.0484 & 0.9216 & 0.7547 & 0.9855 \\
 \bottomrule
 \end{tabular}}
 \end{landscape}
@@ -228,7 +239,7 @@ Dedicated\_R1\_2000 & R1\_2000 & 328 & 53 & 0.0484 & 0.9216 & 0.7547 & 0.9855 \\
 \noindent\textbf{Table S4B. Ten highest locked single-gene absolute AUROCs for CPTAC-COAD MSI.}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.184\textwidth}>{\raggedright\arraybackslash}p{0.184\textwidth}>{\raggedright\arraybackslash}p{0.533\textwidth}@{}}
@@ -253,29 +264,29 @@ C19orf51 & 0.944 & up \\
 \noindent\textbf{Table S5. Full 2 x 2 x 2 CRC-MSI acquisition-protocol decomposition. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Holm upper limits multiply these bounds by family size ($m=20$: $<0.0020$/$<0.0040$; $m=12$: $<0.0012$/$<0.0024$; $m=8$: $<0.0008$/$<0.0016$; $m=4$: $<0.0004$/$<0.0008$).}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.096\textwidth}>{\raggedright\arraybackslash}p{0.081\textwidth}>{\raggedright\arraybackslash}p{0.101\textwidth}>{\raggedright\arraybackslash}p{0.057\textwidth}>{\raggedright\arraybackslash}p{0.077\textwidth}>{\raggedright\arraybackslash}p{0.077\textwidth}>{\raggedright\arraybackslash}p{0.072\textwidth}>{\raggedright\arraybackslash}p{0.168\textwidth}>{\raggedright\arraybackslash}p{0.077\textwidth}>{\raggedright\arraybackslash}p{0.096\textwidth}@{}}
 \toprule
 \textbf{H1 lineage} & \textbf{RNA target} & \textbf{Bootstrap} & \textbf{Budget} & \textbf{$H1$ loss} & \textbf{RNA loss} & \textbf{$\Delta$} & \textbf{95\% CI} & \textbf{$p_{sup}$} & \textbf{Retained gain} \\
 \midrule
-H1\_P2 & R1\_P2 & fixed\_mask & 20\% & 0.0879 & 0.0562 & +0.0196 & [+0.0099, +0.0298] & $<0.0001$ & 81.8\% \\
-H1\_P2 & R1\_P2 & fixed\_mask & 30\% & 0.0879 & 0.0562 & +0.0163 & [+0.0061, +0.0266] & 0.0006 & 81.4\% \\
-H1\_P2 & R1\_P2 & rerank & 20\% & 0.0879 & 0.0562 & +0.0196 & [+0.0082, +0.0299] & 0.0002 & 81.8\% \\
-H1\_P2 & R1\_P2 & rerank & 30\% & 0.0879 & 0.0562 & +0.0163 & [+0.0061, +0.0269] & 0.0005 & 81.4\% \\
-H1\_P2 & R1\_2000 & fixed\_mask & 20\% & 0.0879 & 0.0484 & +0.0222 & [+0.0116, +0.0334] & $<0.0001$ & 76.1\% \\
-H1\_P2 & R1\_2000 & fixed\_mask & 30\% & 0.0879 & 0.0484 & +0.0209 & [+0.0102, +0.0320] & $<0.0001$ & 82.8\% \\
-H1\_P2 & R1\_2000 & rerank & 20\% & 0.0879 & 0.0484 & +0.0222 & [+0.0109, +0.0329] & $<0.0001$ & 76.1\% \\
-H1\_P2 & R1\_2000 & rerank & 30\% & 0.0879 & 0.0484 & +0.0209 & [+0.0096, +0.0317] & $<0.0001$ & 82.8\% \\
-H1\_P6 & R1\_P2 & fixed\_mask & 20\% & 0.0896 & 0.0562 & +0.0036 & [-0.0080, +0.0151] & 0.2724 & 31.0\% \\
-H1\_P6 & R1\_P2 & fixed\_mask & 30\% & 0.0896 & 0.0562 & +0.0035 & [-0.0082, +0.0151] & 0.2744 & 40.5\% \\
-H1\_P6 & R1\_P2 & rerank & 20\% & 0.0896 & 0.0562 & +0.0036 & [-0.0075, +0.0154] & 0.2378 & 31.0\% \\
-H1\_P6 & R1\_P2 & rerank & 30\% & 0.0896 & 0.0562 & +0.0035 & [-0.0071, +0.0164] & 0.2176 & 40.5\% \\
-H1\_P6 & R1\_2000 & fixed\_mask & 20\% & 0.0896 & 0.0484 & +0.0045 & [-0.0075, +0.0161] & 0.2337 & 30.9\% \\
-H1\_P6 & R1\_2000 & fixed\_mask & 30\% & 0.0896 & 0.0484 & +0.0049 & [-0.0071, +0.0171] & 0.2123 & 41.8\% \\
-H1\_P6 & R1\_2000 & rerank & 20\% & 0.0896 & 0.0484 & +0.0045 & [-0.0069, +0.0164] & 0.1983 & 30.9\% \\
-H1\_P6 & R1\_2000 & rerank & 30\% & 0.0896 & 0.0484 & +0.0049 & [-0.0061, +0.0179] & 0.1690 & 41.8\% \\
+H1\_\linebreak[0]P2 & R1\_\linebreak[0]P2 & fixed\_\linebreak[0]mask & 20\% & 0.0879 & 0.0562 & +0.0196 & [+0.0099, +0.0298] & $<0.0001$ & 81.8\% \\
+H1\_\linebreak[0]P2 & R1\_\linebreak[0]P2 & fixed\_\linebreak[0]mask & 30\% & 0.0879 & 0.0562 & +0.0163 & [+0.0061, +0.0266] & 0.0006 & 81.4\% \\
+H1\_\linebreak[0]P2 & R1\_\linebreak[0]P2 & rerank & 20\% & 0.0879 & 0.0562 & +0.0196 & [+0.0082, +0.0299] & 0.0002 & 81.8\% \\
+H1\_\linebreak[0]P2 & R1\_\linebreak[0]P2 & rerank & 30\% & 0.0879 & 0.0562 & +0.0163 & [+0.0061, +0.0269] & 0.0005 & 81.4\% \\
+H1\_\linebreak[0]P2 & R1\_\linebreak[0]2000 & fixed\_\linebreak[0]mask & 20\% & 0.0879 & 0.0484 & +0.0222 & [+0.0116, +0.0334] & $<0.0001$ & 76.1\% \\
+H1\_\linebreak[0]P2 & R1\_\linebreak[0]2000 & fixed\_\linebreak[0]mask & 30\% & 0.0879 & 0.0484 & +0.0209 & [+0.0102, +0.0320] & $<0.0001$ & 82.8\% \\
+H1\_\linebreak[0]P2 & R1\_\linebreak[0]2000 & rerank & 20\% & 0.0879 & 0.0484 & +0.0222 & [+0.0109, +0.0329] & $<0.0001$ & 76.1\% \\
+H1\_\linebreak[0]P2 & R1\_\linebreak[0]2000 & rerank & 30\% & 0.0879 & 0.0484 & +0.0209 & [+0.0096, +0.0317] & $<0.0001$ & 82.8\% \\
+H1\_\linebreak[0]P6 & R1\_\linebreak[0]P2 & fixed\_\linebreak[0]mask & 20\% & 0.0896 & 0.0562 & +0.0036 & [-0.0080, +0.0151] & 0.2724 & 31.0\% \\
+H1\_\linebreak[0]P6 & R1\_\linebreak[0]P2 & fixed\_\linebreak[0]mask & 30\% & 0.0896 & 0.0562 & +0.0035 & [-0.0082, +0.0151] & 0.2744 & 40.5\% \\
+H1\_\linebreak[0]P6 & R1\_\linebreak[0]P2 & rerank & 20\% & 0.0896 & 0.0562 & +0.0036 & [-0.0075, +0.0154] & 0.2378 & 31.0\% \\
+H1\_\linebreak[0]P6 & R1\_\linebreak[0]P2 & rerank & 30\% & 0.0896 & 0.0562 & +0.0035 & [-0.0071, +0.0164] & 0.2176 & 40.5\% \\
+H1\_\linebreak[0]P6 & R1\_\linebreak[0]2000 & fixed\_\linebreak[0]mask & 20\% & 0.0896 & 0.0484 & +0.0045 & [-0.0075, +0.0161] & 0.2337 & 30.9\% \\
+H1\_\linebreak[0]P6 & R1\_\linebreak[0]2000 & fixed\_\linebreak[0]mask & 30\% & 0.0896 & 0.0484 & +0.0049 & [-0.0071, +0.0171] & 0.2123 & 41.8\% \\
+H1\_\linebreak[0]P6 & R1\_\linebreak[0]2000 & rerank & 20\% & 0.0896 & 0.0484 & +0.0045 & [-0.0069, +0.0164] & 0.1983 & 30.9\% \\
+H1\_\linebreak[0]P6 & R1\_\linebreak[0]2000 & rerank & 30\% & 0.0896 & 0.0484 & +0.0049 & [-0.0061, +0.0179] & 0.1690 & 41.8\% \\
 \bottomrule
 \end{tabular}}
 \end{landscape}
@@ -285,7 +296,7 @@ H1\_P6 & R1\_2000 & rerank & 30\% & 0.0896 & 0.0484 & +0.0049 & [-0.0061, +0.017
 \noindent\textbf{Table S6A. Unified $R_{2000}$ selective-acquisition results: locked binary endpoints. Retained-gain values and intervals are suppressed for KIRC grade and CPTAC-UCEC MSI because the small H\&E-to-RNA loss gaps make these ratios unstable. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Holm upper limits multiply these bounds by family size ($m=20$: $<0.0020$/$<0.0040$; $m=12$: $<0.0012$/$<0.0024$; $m=8$: $<0.0008$/$<0.0016$; $m=4$: $<0.0004$/$<0.0008$).}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.082\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.078\textwidth}>{\raggedright\arraybackslash}p{0.078\textwidth}>{\raggedright\arraybackslash}p{0.039\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.117\textwidth}>{\raggedright\arraybackslash}p{0.043\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.098\textwidth}@{}}
@@ -321,7 +332,7 @@ CPTAC-exploratory & UCEC MSI & 64/64 & Pos. prob. & 30\% & 0.1793 & 0.1641 & +0.
 \noindent\textbf{Table S6B. Unified $R_{2000}$ selective-acquisition results: locked TMB endpoints. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Holm upper limits multiply these bounds by family size ($m=20$: $<0.0020$/$<0.0040$; $m=12$: $<0.0012$/$<0.0024$; $m=8$: $<0.0008$/$<0.0016$; $m=4$: $<0.0004$/$<0.0008$).}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.082\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.078\textwidth}>{\raggedright\arraybackslash}p{0.078\textwidth}>{\raggedright\arraybackslash}p{0.039\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.117\textwidth}>{\raggedright\arraybackslash}p{0.043\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.098\textwidth}@{}}
@@ -349,7 +360,7 @@ TCGA & KIRC TMB & 381/381 & Abs. dev. & 30\% & 0.1979 & 0.1761 & +0.0057 & [-0.0
 \noindent\textbf{Table S6C. Post-hoc $R_{2000}$ acquisition results for the three TMB extension cancers. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Holm upper limits multiply these bounds by family size ($m=20$: $<0.0020$/$<0.0040$; $m=12$: $<0.0012$/$<0.0024$; $m=8$: $<0.0008$/$<0.0016$; $m=4$: $<0.0004$/$<0.0008$).}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.082\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.078\textwidth}>{\raggedright\arraybackslash}p{0.078\textwidth}>{\raggedright\arraybackslash}p{0.039\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.117\textwidth}>{\raggedright\arraybackslash}p{0.043\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.059\textwidth}>{\raggedright\arraybackslash}p{0.098\textwidth}@{}}
@@ -376,33 +387,33 @@ TCGA (post hoc) & GBM TMB & 94 & Abs. dev. & 30\% & 0.4495 & 0.4164 & +0.0284 & 
 \noindent\textbf{Table S6D. Post-hoc sensitivity split of the 20 binary acquisition tests into TCGA and CPTAC cohorts. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Holm upper limits multiply these bounds by family size ($m=20$: $<0.0020$/$<0.0040$; $m=12$: $<0.0012$/$<0.0024$; $m=8$: $<0.0008$/$<0.0016$; $m=4$: $<0.0004$/$<0.0008$).}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.165\textwidth}>{\raggedright\arraybackslash}p{0.165\textwidth}>{\raggedright\arraybackslash}p{0.165\textwidth}>{\raggedright\arraybackslash}p{0.092\textwidth}>{\raggedright\arraybackslash}p{0.138\textwidth}>{\raggedright\arraybackslash}p{0.174\textwidth}@{}}
 \toprule
 \textbf{Cohort family} & \textbf{Endpoint} & \textbf{Policy} & \textbf{Budget} & \textbf{$p$} & \textbf{Split-family Holm $p$} \\
 \midrule
-CPTAC-exploratory & COAD MSI & HE\_entropy & 20\% & 0.0166 & 0.0996 \\
-CPTAC-exploratory & COAD MSI & HE\_entropy & 30\% & 0.0030 & 0.0240 \\
-CPTAC-exploratory & COAD MSI & HE\_pos\_prob & 20\% & 0.0166 & 0.0996 \\
-CPTAC-exploratory & COAD MSI & HE\_pos\_prob & 30\% & 0.0030 & 0.0240 \\
-CPTAC-exploratory & UCEC MSI & HE\_entropy & 20\% & 0.2534 & 0.7256 \\
-CPTAC-exploratory & UCEC MSI & HE\_entropy & 30\% & 0.1814 & 0.7256 \\
-CPTAC-exploratory & UCEC MSI & HE\_pos\_prob & 20\% & 0.2744 & 0.7256 \\
-CPTAC-exploratory & UCEC MSI & HE\_pos\_prob & 30\% & 0.1924 & 0.7256 \\
-TCGA & CRC MSI & HE\_entropy & 20\% & 0.1983 & 0.6760 \\
-TCGA & CRC MSI & HE\_entropy & 30\% & 0.1690 & 0.6760 \\
-TCGA & CRC MSI & HE\_pos\_prob & 20\% & 0.1000 & 0.6000 \\
-TCGA & CRC MSI & HE\_pos\_prob & 30\% & 0.0685 & 0.4795 \\
-TCGA & UCEC MSI & HE\_entropy & 20\% & 0.0013 & 0.0130 \\
-TCGA & UCEC MSI & HE\_entropy & 30\% & 0.0042 & 0.0378 \\
-TCGA & UCEC MSI & HE\_pos\_prob & 20\% & $<0.0001$ & $<0.0012$ \\
-TCGA & UCEC MSI & HE\_pos\_prob & 30\% & $<0.0001$ & $<0.0012$ \\
-TCGA & KIRC GRADE & HE\_entropy & 20\% & 0.0386 & 0.3088 \\
-TCGA & KIRC GRADE & HE\_entropy & 30\% & 0.1234 & 0.6170 \\
-TCGA & KIRC GRADE & HE\_pos\_prob & 20\% & 0.1761 & 0.6760 \\
-TCGA & KIRC GRADE & HE\_pos\_prob & 30\% & 0.4231 & 0.6760 \\
+CPTAC-exploratory & COAD MSI & HE\_\linebreak[0]entropy & 20\% & 0.0166 & 0.0996 \\
+CPTAC-exploratory & COAD MSI & HE\_\linebreak[0]entropy & 30\% & 0.0030 & 0.0240 \\
+CPTAC-exploratory & COAD MSI & HE\_\linebreak[0]pos\_\linebreak[0]prob & 20\% & 0.0166 & 0.0996 \\
+CPTAC-exploratory & COAD MSI & HE\_\linebreak[0]pos\_\linebreak[0]prob & 30\% & 0.0030 & 0.0240 \\
+CPTAC-exploratory & UCEC MSI & HE\_\linebreak[0]entropy & 20\% & 0.2534 & 0.7256 \\
+CPTAC-exploratory & UCEC MSI & HE\_\linebreak[0]entropy & 30\% & 0.1814 & 0.7256 \\
+CPTAC-exploratory & UCEC MSI & HE\_\linebreak[0]pos\_\linebreak[0]prob & 20\% & 0.2744 & 0.7256 \\
+CPTAC-exploratory & UCEC MSI & HE\_\linebreak[0]pos\_\linebreak[0]prob & 30\% & 0.1924 & 0.7256 \\
+TCGA & CRC MSI & HE\_\linebreak[0]entropy & 20\% & 0.1983 & 0.6760 \\
+TCGA & CRC MSI & HE\_\linebreak[0]entropy & 30\% & 0.1690 & 0.6760 \\
+TCGA & CRC MSI & HE\_\linebreak[0]pos\_\linebreak[0]prob & 20\% & 0.1000 & 0.6000 \\
+TCGA & CRC MSI & HE\_\linebreak[0]pos\_\linebreak[0]prob & 30\% & 0.0685 & 0.4795 \\
+TCGA & UCEC MSI & HE\_\linebreak[0]entropy & 20\% & 0.0013 & 0.0130 \\
+TCGA & UCEC MSI & HE\_\linebreak[0]entropy & 30\% & 0.0042 & 0.0378 \\
+TCGA & UCEC MSI & HE\_\linebreak[0]pos\_\linebreak[0]prob & 20\% & $<0.0001$ & $<0.0012$ \\
+TCGA & UCEC MSI & HE\_\linebreak[0]pos\_\linebreak[0]prob & 30\% & $<0.0001$ & $<0.0012$ \\
+TCGA & KIRC GRADE & HE\_\linebreak[0]entropy & 20\% & 0.0386 & 0.3088 \\
+TCGA & KIRC GRADE & HE\_\linebreak[0]entropy & 30\% & 0.1234 & 0.6170 \\
+TCGA & KIRC GRADE & HE\_\linebreak[0]pos\_\linebreak[0]prob & 20\% & 0.1761 & 0.6760 \\
+TCGA & KIRC GRADE & HE\_\linebreak[0]pos\_\linebreak[0]prob & 30\% & 0.4231 & 0.6760 \\
 \bottomrule
 \end{tabular}}
 
@@ -411,7 +422,7 @@ TCGA & KIRC GRADE & HE\_pos\_prob & 30\% & 0.4231 & 0.6760 \\
 \noindent\textbf{Table S7A. Unselected-patient H\&E predictor controls for TCGA-CRC, UCEC, and KIRC. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Holm upper limits multiply these bounds by family size ($m=20$: $<0.0020$/$<0.0040$; $m=12$: $<0.0012$/$<0.0024$; $m=8$: $<0.0008$/$<0.0016$; $m=4$: $<0.0004$/$<0.0008$).}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.052\textwidth}>{\raggedright\arraybackslash}p{0.061\textwidth}>{\raggedright\arraybackslash}p{0.149\textwidth}>{\raggedright\arraybackslash}p{0.087\textwidth}>{\raggedright\arraybackslash}p{0.052\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.066\textwidth}>{\raggedright\arraybackslash}p{0.153\textwidth}>{\raggedright\arraybackslash}p{0.057\textwidth}>{\raggedright\arraybackslash}p{0.083\textwidth}@{}}
@@ -434,14 +445,14 @@ CRC & MSI & Platt H1 & Entropy & 20\% & 0.0906 & 0.0484 & +0.0052 & [-0.0049, +0
 CRC & MSI & Platt H1 & Entropy & 30\% & 0.0906 & 0.0484 & +0.0102 & [-0.0007, +0.0209] & 0.0329 & 54.0\% \\
 CRC & MSI & Platt H1 & Pos. prob. & 20\% & 0.0906 & 0.0484 & +0.0106 & [-0.0016, +0.0215] & 0.0450 & 45.3\% \\
 CRC & MSI & Platt H1 & Pos. prob. & 30\% & 0.0906 & 0.0484 & +0.0114 & [+0.0004, +0.0223] & 0.0214 & 56.8\% \\
-KIRC & Gr. & Raw H1 & Entropy & 20\% & 0.2149 & 0.2090 & +0.0061 & [-0.0007, +0.0129] & 0.0378 & 122.7\% \\
-KIRC & Gr. & Raw H1 & Entropy & 30\% & 0.2149 & 0.2090 & +0.0062 & [-0.0038, +0.0145] & 0.1204 & 134.9\% \\
-KIRC & Gr. & Raw H1 & Pos. prob. & 20\% & 0.2149 & 0.2090 & +0.0059 & [-0.0045, +0.0136] & 0.1766 & 120.6\% \\
-KIRC & Gr. & Raw H1 & Pos. prob. & 30\% & 0.2149 & 0.2090 & -0.0000 & [-0.0087, +0.0111] & 0.4279 & 29.2\% \\
-KIRC & Gr. & Platt H1 & Entropy & 20\% & 0.2090 & 0.2090 & +0.0031 & [-0.0052, +0.0095] & 0.2636 & 74574.7\% \\
-KIRC & Gr. & Platt H1 & Entropy & 30\% & 0.2090 & 0.2090 & +0.0051 & [-0.0028, +0.0131] & 0.1001 & 123271.3\% \\
-KIRC & Gr. & Platt H1 & Pos. prob. & 20\% & 0.2090 & 0.2090 & -0.0003 & [-0.0064, +0.0061] & 0.5546 & -7897.7\% \\
-KIRC & Gr. & Platt H1 & Pos. prob. & 30\% & 0.2090 & 0.2090 & -0.0039 & [-0.0106, +0.0036] & 0.8441 & -94309.5\% \\
+KIRC & Gr. & Raw H1 & Entropy & 20\% & 0.2149 & 0.2090 & +0.0061 & [-0.0007, +0.0129] & 0.0378 & -- \\
+KIRC & Gr. & Raw H1 & Entropy & 30\% & 0.2149 & 0.2090 & +0.0062 & [-0.0038, +0.0145] & 0.1204 & -- \\
+KIRC & Gr. & Raw H1 & Pos. prob. & 20\% & 0.2149 & 0.2090 & +0.0059 & [-0.0045, +0.0136] & 0.1766 & -- \\
+KIRC & Gr. & Raw H1 & Pos. prob. & 30\% & 0.2149 & 0.2090 & -0.0000 & [-0.0087, +0.0111] & 0.4279 & -- \\
+KIRC & Gr. & Platt H1 & Entropy & 20\% & 0.2090 & 0.2090 & +0.0031 & [-0.0052, +0.0095] & 0.2636 & -- \\
+KIRC & Gr. & Platt H1 & Entropy & 30\% & 0.2090 & 0.2090 & +0.0051 & [-0.0028, +0.0131] & 0.1001 & -- \\
+KIRC & Gr. & Platt H1 & Pos. prob. & 20\% & 0.2090 & 0.2090 & -0.0003 & [-0.0064, +0.0061] & 0.5546 & -- \\
+KIRC & Gr. & Platt H1 & Pos. prob. & 30\% & 0.2090 & 0.2090 & -0.0039 & [-0.0106, +0.0036] & 0.8441 & -- \\
 \bottomrule
 \end{tabular}}
 \end{landscape}
@@ -451,7 +462,7 @@ KIRC & Gr. & Platt H1 & Pos. prob. & 30\% & 0.2090 & 0.2090 & -0.0039 & [-0.0106
 \noindent\textbf{Table S7B. Unselected-patient prevalence-constant controls for TCGA-CRC, UCEC, and KIRC. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Holm upper limits multiply these bounds by family size ($m=20$: $<0.0020$/$<0.0040$; $m=12$: $<0.0012$/$<0.0024$; $m=8$: $<0.0008$/$<0.0016$; $m=4$: $<0.0004$/$<0.0008$).}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.052\textwidth}>{\raggedright\arraybackslash}p{0.061\textwidth}>{\raggedright\arraybackslash}p{0.149\textwidth}>{\raggedright\arraybackslash}p{0.087\textwidth}>{\raggedright\arraybackslash}p{0.052\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.066\textwidth}>{\raggedright\arraybackslash}p{0.153\textwidth}>{\raggedright\arraybackslash}p{0.057\textwidth}>{\raggedright\arraybackslash}p{0.083\textwidth}@{}}
@@ -474,14 +485,14 @@ CRC & MSI & Prev. const. (Platt rank) & Entropy & 20\% & 0.1355 & 0.0484 & +0.02
 CRC & MSI & Prev. const. (Platt rank) & Entropy & 30\% & 0.1355 & 0.0484 & +0.0232 & [+0.0108, +0.0381] & 0.0002 & 56.5\% \\
 CRC & MSI & Prev. const. (Platt rank) & Pos. prob. & 20\% & 0.1355 & 0.0484 & +0.0398 & [+0.0241, +0.0525] & $<0.0001$ & 65.8\% \\
 CRC & MSI & Prev. const. (Platt rank) & Pos. prob. & 30\% & 0.1355 & 0.0484 & +0.0349 & [+0.0217, +0.0474] & $<0.0001$ & 70.0\% \\
-KIRC & Gr. & Prev. const. (raw rank) & Entropy & 20\% & 0.2468 & 0.2090 & +0.0007 & [-0.0053, +0.0075] & 0.3583 & 21.9\% \\
-KIRC & Gr. & Prev. const. (raw rank) & Entropy & 30\% & 0.2468 & 0.2090 & -0.0018 & [-0.0102, +0.0057] & 0.7006 & 25.1\% \\
-KIRC & Gr. & Prev. const. (raw rank) & Pos. prob. & 20\% & 0.2468 & 0.2090 & +0.0024 & [-0.0036, +0.0082] & 0.2029 & 26.4\% \\
-KIRC & Gr. & Prev. const. (raw rank) & Pos. prob. & 30\% & 0.2468 & 0.2090 & -0.0011 & [-0.0082, +0.0052] & 0.6556 & 27.1\% \\
-KIRC & Gr. & Prev. const. (Platt rank) & Entropy & 20\% & 0.2468 & 0.2090 & -0.0050 & [-0.0134, +0.0019] & 0.9288 & 6.8\% \\
-KIRC & Gr. & Prev. const. (Platt rank) & Entropy & 30\% & 0.2468 & 0.2090 & -0.0057 & [-0.0134, +0.0027] & 0.8981 & 14.8\% \\
-KIRC & Gr. & Prev. const. (Platt rank) & Pos. prob. & 20\% & 0.2468 & 0.2090 & +0.0020 & [-0.0041, +0.0078] & 0.2492 & 25.3\% \\
-KIRC & Gr. & Prev. const. (Platt rank) & Pos. prob. & 30\% & 0.2468 & 0.2090 & -0.0006 & [-0.0079, +0.0058] & 0.6031 & 28.4\% \\
+KIRC & Gr. & Prev. const. (raw rank) & Entropy & 20\% & 0.2468 & 0.2090 & +0.0007 & [-0.0053, +0.0075] & 0.3583 & -- \\
+KIRC & Gr. & Prev. const. (raw rank) & Entropy & 30\% & 0.2468 & 0.2090 & -0.0018 & [-0.0102, +0.0057] & 0.7006 & -- \\
+KIRC & Gr. & Prev. const. (raw rank) & Pos. prob. & 20\% & 0.2468 & 0.2090 & +0.0024 & [-0.0036, +0.0082] & 0.2029 & -- \\
+KIRC & Gr. & Prev. const. (raw rank) & Pos. prob. & 30\% & 0.2468 & 0.2090 & -0.0011 & [-0.0082, +0.0052] & 0.6556 & -- \\
+KIRC & Gr. & Prev. const. (Platt rank) & Entropy & 20\% & 0.2468 & 0.2090 & -0.0050 & [-0.0134, +0.0019] & 0.9288 & -- \\
+KIRC & Gr. & Prev. const. (Platt rank) & Entropy & 30\% & 0.2468 & 0.2090 & -0.0057 & [-0.0134, +0.0027] & 0.8981 & -- \\
+KIRC & Gr. & Prev. const. (Platt rank) & Pos. prob. & 20\% & 0.2468 & 0.2090 & +0.0020 & [-0.0041, +0.0078] & 0.2492 & -- \\
+KIRC & Gr. & Prev. const. (Platt rank) & Pos. prob. & 30\% & 0.2468 & 0.2090 & -0.0006 & [-0.0079, +0.0058] & 0.6031 & -- \\
 \bottomrule
 \end{tabular}}
 \end{landscape}
@@ -490,17 +501,17 @@ KIRC & Gr. & Prev. const. (Platt rank) & Pos. prob. & 30\% & 0.2468 & 0.2090 & -
 \noindent\textbf{Table S8A. CRC-MSI historical protocol cross at the 20\% re-ranked budget.}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.119\textwidth}>{\raggedright\arraybackslash}p{0.119\textwidth}>{\raggedright\arraybackslash}p{0.092\textwidth}>{\raggedright\arraybackslash}p{0.092\textwidth}>{\raggedright\arraybackslash}p{0.092\textwidth}>{\raggedright\arraybackslash}p{0.184\textwidth}>{\raggedright\arraybackslash}p{0.092\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}@{}}
 \toprule
 \textbf{H1 lineage} & \textbf{RNA target} & \textbf{$H1$ loss} & \textbf{RNA loss} & \textbf{$\Delta$} & \textbf{95\% CI} & \textbf{$p_{sup}$} & \textbf{Retained gain} \\
 \midrule
-H1\_P2 & R1\_P2 & 0.0879 & 0.0562 & +0.0196 & [+0.0082, +0.0299] & 0.0002 & 81.8\% \\
-H1\_P2 & R1\_2000 & 0.0879 & 0.0484 & +0.0222 & [+0.0109, +0.0329] & $<0.0001$ & 76.1\% \\
-H1\_P6 & R1\_P2 & 0.0896 & 0.0562 & +0.0036 & [-0.0075, +0.0154] & 0.2378 & 31.0\% \\
-H1\_P6 & R1\_2000 & 0.0896 & 0.0484 & +0.0045 & [-0.0069, +0.0164] & 0.1983 & 30.9\% \\
+H1\_\linebreak[0]P2 & R1\_\linebreak[0]P2 & 0.0879 & 0.0562 & +0.0196 & [+0.0082, +0.0299] & 0.0002 & 81.8\% \\
+H1\_\linebreak[0]P2 & R1\_\linebreak[0]2000 & 0.0879 & 0.0484 & +0.0222 & [+0.0109, +0.0329] & $<0.0001$ & 76.1\% \\
+H1\_\linebreak[0]P6 & R1\_\linebreak[0]P2 & 0.0896 & 0.0562 & +0.0036 & [-0.0075, +0.0154] & 0.2378 & 31.0\% \\
+H1\_\linebreak[0]P6 & R1\_\linebreak[0]2000 & 0.0896 & 0.0484 & +0.0045 & [-0.0069, +0.0164] & 0.1983 & 30.9\% \\
 \bottomrule
 \end{tabular}}
 
@@ -509,7 +520,7 @@ H1\_P6 & R1\_2000 & 0.0896 & 0.0484 & +0.0045 & [-0.0069, +0.0164] & 0.1983 & 30
 \noindent\textbf{Table S8B. Excluded conformal-deferral pilot metrics by cohort, seed, and RNA representation.}
 \par\smallskip
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.06}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.077\textwidth}>{\raggedright\arraybackslash}p{0.064\textwidth}>{\raggedright\arraybackslash}p{0.109\textwidth}>{\raggedright\arraybackslash}p{0.136\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.082\textwidth}>{\raggedright\arraybackslash}p{0.073\textwidth}>{\raggedright\arraybackslash}p{0.086\textwidth}>{\raggedright\arraybackslash}p{0.086\textwidth}>{\raggedright\arraybackslash}p{0.086\textwidth}@{}}
@@ -543,5 +554,41 @@ CPTAC & 20261028 & rank & Entropy match & 74/105 & 70.5\% & 0.1006 & 0.7083 & 0.
 \bottomrule
 \end{tabular}}
 \end{landscape}
+
+\setcounter{figure}{0}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\clearpage
+
+\begin{landscape}
+
+\begin{center}
+
+\begin{minipage}{0.94\textheight}
+
+\centering
+
+\includegraphics[width=\linewidth,height=0.80\textwidth,keepaspectratio]{figures/selective_acquisition_R1_2000_pub.pdf}
+
+\par\medskip
+
+\end{minipage}
+
+\end{center}
+
+\medskip
+
+\refstepcounter{figure}
+
+\noindent\textbf{Figure \thefigure.} Protocol re-evaluation of selective RNA acquisition ($R_{2000}$) against analytic same-budget random acquisition under within-bootstrap re-ranking (10,000 replicates, 95\% CIs). Circles indicate the primary 20\% budget; squares indicate 30\%. Asterisks follow the locked Holm families (20 binary tests in \textbf{A}; 12 TMB tests in \textbf{B}). CPTAC cohorts are exploratory; COAD allocates 21/32 slots across all 105 enrolled cases before scoring 104 labelled patients.
+
+\label{fig:s1_acq}
+
+\figalttext{Alt text: Paired Brier or TMB mean-squared-error changes versus random RNA acquisition under 20 and 30 percent budgets, shown for binary endpoints in panel A and continuous TMB endpoints in panel B.}
+
+\end{landscape}
+
+\clearpage
 
 \end{document}
