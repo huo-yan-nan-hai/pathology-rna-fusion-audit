@@ -102,7 +102,8 @@ CLIP_LIMIT = 80.0
 norm = TwoSlopeNorm(vmin=-CLIP_LIMIT, vcenter=0.0, vmax=CLIP_LIMIT)
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans",
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
     "font.size": 7.4,
     "svg.fonttype": "none",
     "pdf.fonttype": 42,
@@ -124,7 +125,7 @@ cmap = plt.get_cmap("RdBu_r").copy()
 cmap.set_bad("#ededed")
 
 for ax, arr, sig_arr, spec, title in [
-    (axA, imat, isig, internal, f"A   TCGA · internal out-of-fold (0/36 truncated F1–F4; {sig_full_two}/18 full-RNA controls Holm-significant)"),
+    (axA, imat, isig, internal, f"A   TCGA · internal out-of-fold (0/36 truncated, {sig_full_two}/18 full-RNA Holm-superior; 4/36 worse)"),
     (axB, emat, None, external, "B   CPTAC · exploratory external (source-fitted Stack/Resid forwarded unchanged; no target refit)"),
 ]:
     im = ax.imshow(arr, cmap=cmap, norm=norm, aspect="auto")
@@ -140,8 +141,8 @@ for ax, arr, sig_arr, spec, title in [
 
     ax.text(2 / 14, 1.02, "vs matched R1", transform=ax.transAxes, ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#333333")
     ax.text(6 / 14, 1.02, "vs R3 view", transform=ax.transAxes, ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#333333")
-    ax.text(10 / 14, 1.02, "vs full R1_2000 (F1–F4)", transform=ax.transAxes, ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#333333")
-    ax.text(13 / 14, 1.02, "Full-RNA\nH1+R1_2000", transform=ax.transAxes, ha="center", va="bottom", fontsize=6.6, fontweight="bold", color="#1a4e8a")
+    ax.text(10 / 14, 1.02, r"vs $R_{2000}$ (F1–F4)", transform=ax.transAxes, ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#333333")
+    ax.text(13 / 14, 1.02, "Full-RNA\n" + r"H1+$R_{2000}$", transform=ax.transAxes, ha="center", va="bottom", fontsize=6.6, fontweight="bold", color="#1a4e8a")
 
     for i in range(arr.shape[0]):
         for j in range(arr.shape[1]):
@@ -180,8 +181,8 @@ external_entries = [
     ("rank", float(ext.loc["rank", "Brier"])),
 ]
 for ax, entries, title, labels in [
-    (ax1, source_entries, "Source OOF (n=136)", ["Matched expr.", "R1_rank"]),
-    (ax2, external_entries, "CPTAC-UCEC (n=64)", ["Frozen R1_2000", "Matched expr.", "R1_rank"]),
+    (ax1, source_entries, "Source OOF (n=136)", ["Matched expr.", r"$R1_{\mathrm{rank}}$"]),
+    (ax2, external_entries, "CPTAC-UCEC (n=64)", [r"Frozen $R_{2000}$", "Matched expr.", r"$R1_{\mathrm{rank}}$"]),
 ]:
     yy = np.arange(len(entries))
     ax.barh(yy, [v for _, v in entries], color=[colors[k] for k, _ in entries], height=0.56)
@@ -207,7 +208,7 @@ for i, (rep, v, ci, count) in enumerate(srows):
     ax3.errorbar(v, i, xerr=[[v - ci[0]], [ci[1] - v]], fmt="none", ecolor="#222222", capsize=2.4, linewidth=0.9)
     ax3.text(1.035, i, f"{count} ({v:.1%})", va="center", fontsize=6.5, color="#222222")
 ax3.axvline(1.0, color="#aaaaaa", linestyle="--", linewidth=0.7, zorder=0)
-ax3.set_yticks(yy, ["Frozen R1_2000", "Matched expr.", "R1_rank"])
+ax3.set_yticks(yy, [r"Frozen $R_{2000}$", "Matched expr.", r"$R1_{\mathrm{rank}}$"])
 ax3.invert_yaxis()
 ax3.set_xlim(0.0, 1.48)
 ax3.set_xticks([0.0, 0.25, 0.50, 0.75, 1.00])

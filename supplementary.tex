@@ -9,11 +9,8 @@
 \usepackage{array,booktabs,pdflscape}
 
 \newcommand{\societylogo}{}
-\renewcommand{\figalttext}[1]{\par\smallskip\noindent{\scriptsize\itshape #1}}
-\hypersetup{
-  pdftitle={Supplementary Material: When is pathology-transcriptomics fusion necessary? A six-cancer audit of RNA baselines, threshold shift, and triage},
-  pdfauthor={Yibo Zhang, Weijun Pan, Kaixiang Sun, Yasi Zou, Heng Yang, Liang Zhao, Dexing Zhong, Yanqing Ding}
-}
+
+\hypersetup{pdftitle={Supplementary Material: When is pathology-transcriptomics fusion necessary? A six-cancer audit of RNA baselines, threshold shift, and triage}, pdfauthor={Yibo Zhang, Weijun Pan, Kaixiang Sun, Yasi Zou, Heng Yang, Liang Zhao, Dexing Zhong, Yanqing Ding}}
 
 \begin{document}
 
@@ -178,7 +175,7 @@ LUAD TMB (MSE\_\linebreak[0]log1p, n=458) & F3\_\linebreak[0]2000 & 0.4947 & 0.5
 
 \clearpage
 \begin{landscape}
-\noindent\textbf{Table S3A. LUAD-TMB patient-pairing negative-control comparisons ($R_{2000}^{\mathrm{in\text{-}cal}}$ denotes strictly same-fold \texttt{inner\_val} linear recalibration).}
+\noindent\textbf{Table S3A. LUAD-TMB patient-pairing negative-control comparisons.}
 \par\smallskip
 \scriptsize
 \setlength{\tabcolsep}{2pt}
@@ -188,9 +185,9 @@ LUAD TMB (MSE\_\linebreak[0]log1p, n=458) & F3\_\linebreak[0]2000 & 0.4947 & 0.5
 \toprule
 \textbf{Method} & \textbf{Reference} & \textbf{n} & \textbf{Reference loss} & \textbf{Method loss} & \textbf{Gain} & \textbf{95\% CI} & \textbf{Perm. n} & \textbf{Shuffled loss range} \\
 \midrule
-Stack-2000 & $R_{2000}^{\mathrm{in\text{-}cal}}$ (inner\_val) & 458 & 0.4892 & 0.4644 & +0.0248 & [-0.0079, +0.0568] & 0 & -- \\
+Stack-2000 & R2000 cal. & 458 & 0.4892 & 0.4644 & +0.0248 & [-0.0079, +0.0568] & 0 & -- \\
 Stack-2000 & Shuffled H1 control & 458 & 0.4929 & 0.4644 & +0.0285 & [-0.0007, +0.0578] & 100 & [0.4905, 0.4954] \\
-Resid-2000 & $R_{2000}^{\mathrm{in\text{-}cal}}$ (inner\_val) & 458 & 0.4892 & 0.4653 & +0.0239 & [-0.0055, +0.0534] & 0 & -- \\
+Resid-2000 & R2000 cal. & 458 & 0.4892 & 0.4653 & +0.0239 & [-0.0055, +0.0534] & 0 & -- \\
 Resid-2000 & Shuffled H1 control & 458 & 0.4919 & 0.4653 & +0.0267 & [-0.0005, +0.0542] & 100 & [0.4874, 0.4965] \\
 \bottomrule
 \end{tabular}}
@@ -213,6 +210,26 @@ CPTAC-exploratory & UCEC & MSI & 64 & 0.1793 & 0.1641 & 0.1355 & 0.1498 & 0.2441
 CPTAC-exploratory & UCEC & TMB & 64 & 1.8629 & 2.1714 & 1.8534 & 2.0653 & 1.7382 \\
 \bottomrule
 \end{tabular}}
+
+\clearpage
+\begin{landscape}
+\noindent\textbf{Table S3C. Complete per-model exploratory CPTAC external losses (Brier for MSI; MSE of $\log(1{+}\mathrm{TMB})$ for TMB; lower is better). $R3$ denotes $R3_{\mathrm{MCAT}}$ in COAD and $R3_{\mathrm{lin}}$ in UCEC. No model was refitted or recalibrated on target cohorts.}
+\par\smallskip
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.06}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.064\textwidth}>{\raggedright\arraybackslash}p{0.057\textwidth}>{\raggedright\arraybackslash}p{0.042\textwidth}>{\raggedright\arraybackslash}p{0.057\textwidth}>{\raggedright\arraybackslash}p{0.076\textwidth}>{\raggedright\arraybackslash}p{0.076\textwidth}>{\raggedright\arraybackslash}p{0.076\textwidth}>{\raggedright\arraybackslash}p{0.076\textwidth}>{\raggedright\arraybackslash}p{0.076\textwidth}>{\raggedright\arraybackslash}p{0.076\textwidth}>{\raggedright\arraybackslash}p{0.076\textwidth}>{\raggedright\arraybackslash}p{0.076\textwidth}>{\raggedright\arraybackslash}p{0.076\textwidth}@{}}
+\toprule
+\textbf{Cancer} & \textbf{Endpt} & \textbf{n} & \textbf{Met.} & \textbf{$H1$} & \textbf{$R_{2000}$} & \textbf{$R1$} & \textbf{$R2$} & \textbf{$R3$} & \textbf{$F1$} & \textbf{$F2$} & \textbf{$F3$} & \textbf{$F4$} \\
+\midrule
+COAD & MSI & 104 & Brier & 0.1458 & 0.0682 & 0.0915 & 0.2013 & 0.1855 & 0.1689 & 0.0905 & 0.1279 & 0.1815 \\
+COAD & TMB & 105 & MSE & 0.8153 & 0.5067 & 0.5746 & 0.5515 & 0.8613 & 0.6590 & 0.4595 & 0.5918 & 1.0721 \\
+UCEC & MSI & 64 & Brier & 0.1793 & 0.1641 & 0.1075 & 0.1039 & 0.1060 & 0.1220 & 0.2919 & 0.1592 & 0.2916 \\
+UCEC & TMB & 64 & MSE & 1.8629 & 2.1714 & 1.5949 & 1.7022 & 1.5210 & 1.6266 & 2.3347 & 2.2132 & 1.8573 \\
+\bottomrule
+\end{tabular}}
+\end{landscape}
 
 \clearpage
 \begin{landscape}
