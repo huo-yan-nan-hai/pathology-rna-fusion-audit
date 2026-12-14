@@ -133,8 +133,8 @@ else:
         errors.append(f"could not verify primary-statistics outputs: {exc}")
 
 expected = {
-    "S1": 36, "S2A": 18, "S2B": 9, "S2C_posthoc_nonlinear_fullrna": 4, "S3A": 4, "S3B": 4, "S3C_cptac_per_model": 4,
-    "S4A": 5, "S4B": 10, "S5": 16,
+    "S1": 36, "S2A": 18, "S2B": 9, "S2C_posthoc_nonlinear_fullrna": 4, "S2D_rna_mlp_ablation": 6, "S3A": 4, "S3B": 4, "S3C_cptac_per_model": 4,
+    "S4A": 5, "S4B": 10, "S4C_ucec_mcnemar": 2, "S5": 16,
     "S6A_locked_binary": 20, "S6B_locked_TMB": 12,
     "S6C_posthoc_TMB_extension": 12, "S6D_posthoc_split": 20,
     "S7A_HE_controls": 24, "S7B_constant_controls": 24, "S8A": 4, "S8B": 24,

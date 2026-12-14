@@ -16,6 +16,14 @@
       "path": "ismb_v4_nonlinear_fullrna_20261207/tcga_kirc_luad_nonlinear_fullrna_sensitivity.csv",
       "sha256": "8a76589124141c622b94efa5e92313e5399037c95b943a235e8eb65d32561e60"
     },
+    "rna_mlp_ablation": {
+      "path": "ismb_v5_rna_mlp_ablation_20261214/tcga_kirc_luad_rna_mlp_ablation.csv",
+      "sha256": "12b71680125f8fe6f974acb185beb4d4295483a0e2a847a5b58601eeab0e6aeb"
+    },
+    "ucec_mcnemar": {
+      "path": "ismb_v5_rna_mlp_ablation_20261214/cptac_ucec_rank_mcnemar.csv",
+      "sha256": "0cfabd8da23741d5cccf4f325f3d58cef5781abf33fc457e6409e14dd560b829"
+    },
     "luad_negative_control": {
       "path": "manuscript_prep/ismb_v2_verified_20261129/luad_tmb_pairing_negative_control.csv",
       "sha256": "c32d3a844a0b9dcca2ad65d9ae667d704956f4032966f2cb497d4b8e7a976511"
@@ -62,11 +70,13 @@
     "S2A": 18,
     "S2B": 9,
     "S2C_posthoc_nonlinear_fullrna": 4,
+    "S2D_rna_mlp_ablation": 6,
     "S3A": 4,
     "S3B": 4,
     "S3C_cptac_per_model": 4,
     "S4A": 5,
     "S4B": 10,
+    "S4C_ucec_mcnemar": 2,
     "S5": 16,
     "S6A_locked_binary": 20,
     "S6B_locked_TMB": 12,

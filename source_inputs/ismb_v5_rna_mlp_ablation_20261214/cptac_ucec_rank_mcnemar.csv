@@ -1,0 +1,3 @@
+subgroup,n,matched_expression_correct_n,R1_rank_correct_n,matched_expression_correct_rate,R1_rank_correct_rate,both_correct_a,matched_expression_only_correct_b,R1_rank_only_correct_c,both_incorrect_d,discordant_pairs_b_plus_c,mcnemar_exact_two_sided_p,fixed_threshold,aggregation,matched_expression_source
+MSI_H_positive_detection,16,15,10,0.9375,0.625,10,5,0,1,5,0.0625,0.5,mean five folds within each seed; mean three seeds per patient,representation=expression in the same frozen UCEC rank prediction file
+MSS_or_MSI_L_negative_detection,48,37,48,0.7708333333333334,1.0,37,0,11,0,11,0.0009765625,0.5,mean five folds within each seed; mean three seeds per patient,representation=expression in the same frozen UCEC rank prediction file

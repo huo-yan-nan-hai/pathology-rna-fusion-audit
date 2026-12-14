@@ -175,6 +175,28 @@ LUAD TMB (MSE\_\linebreak[0]log1p, n=458) & F3\_\linebreak[0]2000 & 0.4947 & 0.5
 
 \clearpage
 \begin{landscape}
+\noindent\textbf{Table S2D. Matched-bottleneck RNA-only MLP ablation ($\mathrm{RNA\_MLP}_{2000}$, 2,000--128--64) for KIRC Grade and LUAD TMB across the same three seeds and five outer folds. Paired gains are reference loss minus candidate loss (10,000 paired bootstraps, add-one $p$ values, Holm-6 family).}
+\par\smallskip
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.06}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.126\textwidth}>{\raggedright\arraybackslash}p{0.158\textwidth}>{\raggedright\arraybackslash}p{0.061\textwidth}>{\raggedright\arraybackslash}p{0.061\textwidth}>{\raggedright\arraybackslash}p{0.104\textwidth}>{\raggedright\arraybackslash}p{0.117\textwidth}>{\raggedright\arraybackslash}p{0.041\textwidth}>{\raggedright\arraybackslash}p{0.054\textwidth}>{\raggedright\arraybackslash}p{0.063\textwidth}>{\raggedright\arraybackslash}p{0.054\textwidth}>{\raggedright\arraybackslash}p{0.062\textwidth}@{}}
+\toprule
+\textbf{Endpoint} & \textbf{Contrast} & \textbf{Ref. loss} & \textbf{Cand. loss} & \textbf{Gain / rel.} & \textbf{95\% CI} & \textbf{Seeds} & \textbf{$p_{sup}$} & \textbf{Holm-6 sup.} & \textbf{$p_{two}$} & \textbf{Holm-6 two.} \\
+\midrule
+KIRC Gr. (Brier) & \$\textbackslash{}mathrm\{RNA\textbackslash{}\_\linebreak[0]MLP\}\_\linebreak[0]\{2000\}\$ vs. \$R\_\linebreak[0]\{2000\}\$ & 0.2090 & 0.2107 & -0.0017 (-0.8\textbackslash{}\%) & [-0.0137, +0.0098] & 0/3 & 0.6083 & 1.0000 & 0.7835 & 1.0000 \\
+KIRC Gr. (Brier) & \$F2\_\linebreak[0]\{2000\}\$ vs. \$\textbackslash{}mathrm\{RNA\textbackslash{}\_\linebreak[0]MLP\}\_\linebreak[0]\{2000\}\$ & 0.2107 & 0.2039 & +0.0069 (+3.3\textbackslash{}\%) & [-0.0053, +0.0191] & 3/3 & 0.1318 & 0.6589 & 0.2636 & 1.0000 \\
+KIRC Gr. (Brier) & \$F3\_\linebreak[0]\{2000\}\$ vs. \$\textbackslash{}mathrm\{RNA\textbackslash{}\_\linebreak[0]MLP\}\_\linebreak[0]\{2000\}\$ & 0.2107 & 0.2008 & +0.0099 (+4.7\textbackslash{}\%) & [-0.0058, +0.0255] & 2/3 & 0.1071 & 0.6425 & 0.2142 & 1.0000 \\
+LUAD TMB (MSE) & \$\textbackslash{}mathrm\{RNA\textbackslash{}\_\linebreak[0]MLP\}\_\linebreak[0]\{2000\}\$ vs. \$R\_\linebreak[0]\{2000\}\$ & 0.4947 & 0.5031 & -0.0083 (-1.7\textbackslash{}\%) & [-0.0531, +0.0348] & 0/3 & 0.6423 & 1.0000 & 0.7155 & 1.0000 \\
+LUAD TMB (MSE) & \$F2\_\linebreak[0]\{2000\}\$ vs. \$\textbackslash{}mathrm\{RNA\textbackslash{}\_\linebreak[0]MLP\}\_\linebreak[0]\{2000\}\$ & 0.5031 & 0.5653 & -0.0622 (-12.4\textbackslash{}\%) & [-0.1130, -0.0127] & 0/3 & 0.9928 & 1.0000 & 0.0146 & 0.0876 \\
+LUAD TMB (MSE) & \$F3\_\linebreak[0]\{2000\}\$ vs. \$\textbackslash{}mathrm\{RNA\textbackslash{}\_\linebreak[0]MLP\}\_\linebreak[0]\{2000\}\$ & 0.5031 & 0.5160 & -0.0129 (-2.6\textbackslash{}\%) & [-0.0529, +0.0282] & 0/3 & 0.7380 & 1.0000 & 0.5241 & 1.0000 \\
+\bottomrule
+\end{tabular}}
+\end{landscape}
+
+\clearpage
+\begin{landscape}
 \noindent\textbf{Table S3A. LUAD-TMB patient-pairing negative-control comparisons.}
 \par\smallskip
 \scriptsize
@@ -273,6 +295,22 @@ PRDM8 & 0.951 & up \\
 GRM8 & 0.947 & down \\
 TRIM7 & 0.945 & up \\
 C19orf51 & 0.944 & up \\
+\bottomrule
+\end{tabular}}
+
+\clearpage
+\noindent\textbf{Table S4C. Exact two-sided McNemar paired comparisons of fixed-0.5 threshold classification on CPTAC-UCEC MSI ($n=64$) between matched expression and intra-sample rank transformation ($R1_{\mathrm{rank}}$; identical confusion counts across all three seeds).}
+\par\smallskip
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.06}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.144\textwidth}>{\raggedright\arraybackslash}p{0.041\textwidth}>{\raggedright\arraybackslash}p{0.122\textwidth}>{\raggedright\arraybackslash}p{0.122\textwidth}>{\raggedright\arraybackslash}p{0.086\textwidth}>{\raggedright\arraybackslash}p{0.099\textwidth}>{\raggedright\arraybackslash}p{0.095\textwidth}>{\raggedright\arraybackslash}p{0.086\textwidth}>{\raggedright\arraybackslash}p{0.108\textwidth}@{}}
+\toprule
+\textbf{Subgroup} & \textbf{n} & \textbf{Matched expr.} & \textbf{$R1_{\mathrm{rank}}$} & \textbf{Both ok ($a$)} & \textbf{Expr. only ($b$)} & \textbf{Rank only ($c$)} & \textbf{Both err ($d$)} & \textbf{Exact McNemar $p$} \\
+\midrule
+MSI-H positives & 16 & 15/16 (93.8\textbackslash{}\%) & 10/16 (62.5\textbackslash{}\%) & 10 & 5 & 0 & 1 & 0.0625 \\
+MSS/MSI-L negatives & 48 & 37/48 (77.1\textbackslash{}\%) & 48/48 (100.0\textbackslash{}\%) & 37 & 0 & 11 & 0 & 0.0010 \\
 \bottomrule
 \end{tabular}}
 
