@@ -206,6 +206,10 @@ inputs: dict[str, Path] = {
     "nonlinear_sensitivity": LOCK / "ismb_v4_nonlinear_fullrna_20261207" / "tcga_kirc_luad_nonlinear_fullrna_sensitivity.csv",
     "rna_mlp_ablation": LOCK / "ismb_v5_rna_mlp_ablation_20261214" / "tcga_kirc_luad_rna_mlp_ablation.csv",
     "ucec_mcnemar": LOCK / "ismb_v5_rna_mlp_ablation_20261214" / "cptac_ucec_rank_mcnemar.csv",
+    "r410_mad": LOCK / "ismb_v6_extra_controls_20261216" / "tcga_9endpoints_r410_mad_control.csv",
+    "kirc_neg_ctrl": LOCK / "ismb_v6_extra_controls_20261216" / "kirc_grade_pairing_negative_control.csv",
+    "crc_p2_p6_diff": LOCK / "ismb_v6_extra_controls_20261216" / "crc_msi_p2_vs_p6_paired_diff.csv",
+    "cal_slope": LOCK / "ismb_v6_extra_controls_20261216" / "calibration_intercept_slope_summary.csv",
     "luad_negative_control": V2 / "luad_tmb_pairing_negative_control.csv",
     "cptac_combiners": V3 / "cptac_frozen_combiners_stack_resid_fix50.csv",
     "table1_final": LOCK / "manuscript_prep" / "Table1_ismb_final.csv",
@@ -422,13 +426,13 @@ parts = [r"\documentclass[unnumsec,webpdf,contemporary,large]{oup-authoring-temp
          r"\makeatletter", r"\let\@unusedoptionlist\@empty", r"\makeatother",
          r"\usepackage{array,booktabs,pdflscape}",
          r"\newcommand{\societylogo}{}",
-         r"\hypersetup{pdftitle={Supplementary Material: When is pathology-transcriptomics fusion necessary? A six-cancer audit of RNA baselines, threshold shift, and triage}, pdfauthor={Yibo Zhang, Weijun Pan, Kaixiang Sun, Yasi Zou, Heng Yang, Liang Zhao, Dexing Zhong, Yanqing Ding}}",
+         r"\hypersetup{pdftitle={Supplementary Material: Does histology improve transcriptomic prediction? A six-cancer audit of multimodal fusion, threshold shift, and triage}, pdfauthor={Yibo Zhang, Weijun Pan, Kaixiang Sun, Yasi Zou, Heng Yang, Liang Zhao, Dexing Zhong, Yanqing Ding}}",
          r"\begin{document}", r"\onecolumn",
          r"\journaltitle{Bioinformatics}", r"\copyrightyear{2027}", r"\pubyear{2027}",
          r"\vol{XX}", r"\issue{ISMB/ECCB 2027}", r"\access{Supplementary material}",
          r"\appnotes{ISMB/ECCB 2027 Proceedings supplement}",
          r"\begin{center}\Large\bfseries Supplementary Tables and Figure\end{center}",
-         r"\begin{center}\normalsize\bfseries When is pathology--transcriptomics fusion necessary? A six-cancer audit of RNA baselines, threshold shift, and triage\end{center}",
+         r"\begin{center}\normalsize\bfseries Does histology improve transcriptomic prediction? A six-cancer audit of multimodal fusion, threshold shift, and triage\end{center}",
          r"\begin{center}\small Yibo Zhang$^{1}$, Weijun Pan$^{2,3}$, Kaixiang Sun$^{3}$, Yasi Zou$^{3}$, Heng Yang$^{3}$, Liang Zhao$^{2,4,*}$, Dexing Zhong$^{1,*}$, and Yanqing Ding$^{2,3,*}$\end{center}",
          r"\begin{center}\footnotesize $^1$School of Automation Science and Engineering, Xi'an Jiaotong University, Xi'an, Shaanxi 710049, China; $^2$Department of Pathology, Nanfang Hospital, Southern Medical University, Guangzhou 510515, China; $^3$Chongqing Institute of Advanced Pathology, Jinfeng Laboratory, Chongqing 401329, China; $^4$Department of Pathology and Guangdong Province Key Laboratory of Molecular Tumor Pathology, School of Basic Medical Sciences, Southern Medical University, Guangzhou 510515, China.\end{center}",
          r"\begin{center}\footnotesize Correspondence: Yanqing Ding (dyqgz@126.com; primary editorial contact); Liang Zhao (liangsmu@foxmail.com); Dexing Zhong (bell@xjtu.edu.cn).\\Public code and locked summaries: \url{https://github.com/huo-yan-nan-hai/pathology-rna-fusion-audit}\end{center}",
@@ -437,6 +441,21 @@ parts.append(make_longtable(
     r"Table S1. Family A: 36 truncated-view fusion comparisons versus the expanded-view 2,000-gene RNA baseline ($R_{2000}$). Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Family A ($m=36$) Holm upper limits are $<0.0036$ one-sided and $<0.0072$ two-sided.",
      ["Cancer", "Endpt", "N", "Met.", "Model", "$R_{2000}$", "Model loss", "Gain", "Rel. gain", r"95\% CI", "$p_{sup}$", "Holm sup.", "$p_{two}$", "Holm two-sided"],
     s1_rows, [0.060,0.050,0.035,0.050,0.065,0.065,0.070,0.060,0.060,0.125,0.055,0.070,0.055,0.105]))
+s1b = data["r410_mad"].copy()
+assert len(s1b) == 9
+persist_csv("supplementary_S1B_r410_mad_control_9.csv", s1b)
+s1b_rows = [[
+    r.cancer, disp_endpoint(r.endpoint), str(int(r.n)), ("Brier" if r.metric == "Brier" else "MSE"),
+    fnum(r.R1_pathway_loss), fnum(r.R410_MAD_loss), fnum(r.R2000_MAD_loss),
+    f"{fsigned(r.gain_R410_over_R1_pathway)} ({float(r.rel_gain_R410_over_R1_pct):+.1f}%)",
+    fp(r.p_holm9_R410_vs_R1),
+    f"{fsigned(r.gain_R2000_over_R410)} ({float(r.rel_gain_R2000_over_R410_pct):+.1f}%)",
+    fp(r.p_holm9_R2000_vs_R410),
+] for r in s1b.itertuples(index=False)]
+parts.append(make_longtable(
+    r"Table S1B. Matched-dimension 410-gene MAD elastic-net control ($R_{410\text{-}\mathrm{MAD}}$) across all nine TCGA endpoints, disentangling gene dimension (410 vs.\ 2,000 MAD) from gene selection (pathway $R1$ vs.\ 410 MAD). Against $R_{410\text{-}\mathrm{MAD}}$, truncated fusions $F1$--$F4$ achieved 0/36 Holm-36 superiority (1/36 significantly worse).",
+    ["Cancer", "Endpt", "n", "Met.", r"$R1_{\mathrm{path}}$", r"$R_{410\text{-}\mathrm{MAD}}$", "$R_{2000}$", r"$R_{410}$ vs.\ $R1$", "Holm-9", r"$R_{2000}$ vs.\ $R_{410}$", "Holm-9"],
+    s1b_rows, [0.065,0.055,0.045,0.055,0.085,0.095,0.085,0.160,0.075,0.160,0.075]))
 parts.append(make_longtable(
     r"Table S2A. Family B: 18 fold-matched full-RNA combiner comparisons. Zero-crossing bootstrap p values use add-one display resolution ($B=10{,}000$): raw one-sided $<0.0001$ and two-sided $<0.0002$; Family B ($m=18$) Holm upper limits are $<0.0018$ one-sided and $<0.0036$ two-sided.",
      ["Cancer", "Endpt", "N", "Met.", "Model", "$R_{2000}$", "Model loss", "Gain", r"95\% CI", "$p_{sup}$", "Holm sup.", "$p_{two}$", "Holm two-sided"],
@@ -490,6 +509,22 @@ parts.append(make_longtable(
     r"Table S3C. Complete per-model exploratory CPTAC external losses (Brier for MSI; MSE of $\log(1{+}\mathrm{TMB})$ for TMB; lower is better). $R3$ denotes $R3_{\mathrm{MCAT}}$ in COAD and $R3_{\mathrm{lin}}$ in UCEC. No model was refitted or recalibrated on target cohorts.",
     ["Cancer", "Endpt", "n", "Met.", "$H1$", "$R_{2000}$", "$R1$", "$R2$", "$R3$", "$F1$", "$F2$", "$F3$", "$F4$"],
     s3c_rows, [0.068,0.060,0.045,0.060,0.080,0.080,0.080,0.080,0.080,0.080,0.080,0.080,0.080]))
+s3d = data["kirc_neg_ctrl"].copy()
+assert len(s3d) == 4
+persist_csv("supplementary_S3D_KIRC_pairing_negative_control.csv", s3d)
+s3d_rows = [[
+    r.method.replace("_2000", ""),
+    disp_reference(r.reference),
+    str(int(r.n)),
+    fnum(r.reference_loss), fnum(r.method_loss), fsigned(r.gain_reference_minus_method),
+    f"[{fsigned(r.patient_bootstrap_ci_low)}, {fsigned(r.patient_bootstrap_ci_high)}]",
+    fp(r.p_two_sided),
+    (f"[{fnum(r.shuffle_reference_loss_p025)}, {fnum(r.shuffle_reference_loss_p975)}]" if int(r.shuffle_permutation_n) > 0 else "--"),
+] for r in s3d.itertuples(index=False)]
+parts.append(make_longtable(
+    r"Table S3D. KIRC-grade 100-replicate patient-pairing negative-control comparisons ($R_{2000}^{\mathrm{in\text{-}cal}}$ uses strictly same-fold \texttt{inner\_val} Platt recalibration; class-stratified 10,000 paired bootstraps, unadjusted two-sided $p$).",
+    ["Method", "Reference", "n", "Ref. loss", "Method loss", "Gain", r"95\% CI", "$p_{two}$", r"Shuffled 2.5--97.5\%"],
+    s3d_rows, [0.090,0.175,0.045,0.095,0.095,0.085,0.160,0.080,0.135]))
 parts.append(make_longtable(
     "Table S4A. CPTAC-COAD source-version lineage alignment.",
     ["Source protocol", "Model", "n", "Positives", "Brier", "AUROC", "Sensitivity 0.5", "Specificity 0.5"],
@@ -518,6 +553,21 @@ parts.append(make_longtable(
     "Table S5. Full 2 x 2 x 2 CRC-MSI acquisition-protocol decomposition. " + BOOTSTRAP_NOTE,
     ["H1 lineage", "RNA target", "Bootstrap", "Budget", "$H1$ loss", "RNA loss", "$\\Delta$", r"95\% CI", "$p_{sup}$", "Retained gain"],
     s5_rows, [0.100,0.085,0.105,0.060,0.080,0.080,0.075,0.175,0.080,0.100]))
+s5b_diff = data["crc_p2_p6_diff"].copy()
+s5b_cal = data["cal_slope"].copy()
+assert len(s5b_diff) == 1 and len(s5b_cal) == 4
+persist_csv("supplementary_S5B_calibration_intercept_slope.csv", s5b_cal)
+d0 = s5b_diff.iloc[0]
+s5b_rows = [[
+    r.cohort, r.endpoint, r.model, str(int(r.n)),
+    fnum(r.brier), fnum(r.auroc, 3), fsigned(r.cal_in_the_large, 3),
+    (fsigned(r.cal_intercept, 3) if not pd.isna(r.cal_intercept) else "sep."),
+    (fnum(r.cal_slope, 3) if not pd.isna(r.cal_slope) else "sep."),
+] for r in s5b_cal.itertuples(index=False)]
+parts.append(make_longtable(
+    rf"Table S5B. Logistic calibration-in-the-large (CITL), intercept, and slope diagnostics (sep.\ = complete separation at AUROC 1.000). On TCGA-CRC MSI at 20\% budget (re-ranked 10,000 paired bootstraps), the direct paired acquisition difference $\Delta\mathrm{{Brier}}(\mathrm{{P2}}) - \Delta\mathrm{{Brier}}(\mathrm{{P6}})$ was {float(d0.paired_diff_P2_minus_P6):+.4f} (95\% CI [{float(d0.ci95_low):+.4f}, {float(d0.ci95_high):+.4f}], two-sided $p={float(d0.p_two_sided):.4f}$).",
+    ["Cohort", "Endpt", "Model", "n", "Brier", "AUROC", "CITL", "Intercept", "Slope"],
+    s5b_rows, [0.130,0.075,0.200,0.055,0.095,0.095,0.110,0.110,0.110], landscape=False))
 parts.append(make_longtable(
     "Table S6A. Unified $R_{2000}$ selective-acquisition results: locked binary endpoints. Retained-gain values and intervals are suppressed for KIRC grade and CPTAC-UCEC MSI because the small H\\&E-to-RNA loss gaps make these ratios unstable. " + BOOTSTRAP_NOTE,
      ["Cohort", "Endpt", "n", "Policy", "Bgt", "$H1$ loss", "RNA loss", "$\\Delta$", r"95\% CI", "$p$", "Holm $p$", "Ret. gain", r"RG 95\% CI"],
@@ -577,8 +627,8 @@ OUTPUT_TEX.write_text("\n\n".join(parts) + "\n", encoding="utf-8", newline="\n")
 manifest = {
     "input_files": {key: {"path": path.relative_to(LOCK).as_posix(), "sha256": file_sha(path)} for key, path in inputs.items()},
     "output_tables": {
-        "S1": 36, "S2A": 18, "S2B": 9, "S2C_posthoc_nonlinear_fullrna": len(s2c_rows), "S2D_rna_mlp_ablation": len(s2d_rows), "S3A": 4, "S3B": 4, "S3C_cptac_per_model": len(s3c_rows),
-        "S4A": 5, "S4B": 10, "S4C_ucec_mcnemar": len(s4c_rows), "S5": 16,
+        "S1": 36, "S1B_r410_mad": len(s1b_rows), "S2A": 18, "S2B": 9, "S2C_posthoc_nonlinear_fullrna": len(s2c_rows), "S2D_rna_mlp_ablation": len(s2d_rows), "S3A": 4, "S3B": 4, "S3C_cptac_per_model": len(s3c_rows), "S3D_kirc_neg_ctrl": len(s3d_rows),
+        "S4A": 5, "S4B": 10, "S4C_ucec_mcnemar": len(s4c_rows), "S5": 16, "S5B_cal_slope": len(s5b_rows),
         "S6A_locked_binary": len(s6_binary_rows), "S6B_locked_TMB": len(s6_tmb_rows),
         "S6C_posthoc_TMB_extension": len(s6_extension_rows), "S6D_posthoc_split": len(s6_split),
         "S7A_HE_controls": len(s7_he_rows), "S7B_constant_controls": len(s7_constant_rows),

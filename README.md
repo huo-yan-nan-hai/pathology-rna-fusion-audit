@@ -1,8 +1,8 @@
-# When is pathology-transcriptomics fusion necessary?
+# Does histology improve transcriptomic prediction?
 
-Public reproducibility package and audit scripts for:
+Public reproducibility package, audit scripts, and reusable statistical audit CLI for:
 
-> **When is pathology-transcriptomics fusion necessary? A six-cancer audit of RNA baselines, threshold shift, and triage**  
+> **Does histology improve transcriptomic prediction? A six-cancer audit of multimodal fusion, threshold shift, and triage**  
 > Yibo Zhang, Weijun Pan, Kaixiang Sun, Yasi Zou, Heng Yang, Liang Zhao*, Dexing Zhong*, and Yanqing Ding*
 
 ## Overview
@@ -32,7 +32,19 @@ python src/verify_package_sha256.py
 python src/audit_package.py
 ```
 
-### 2. Rebuild all manuscript tables, Figure 2, and supplementary tables
+### 2. Run the reusable multimodal audit CLI on your own OOF predictions (or synthetic demo)
+
+Any multimodal oncology study can audit its own out-of-fold predictions (`y`, `pred_rna`, `pred_he`, and fusion columns) using `src/multimodal_audit_cli.py`, which computes paired bootstrap Holm tests, fixed 50/50 and 101-point convex-blend Oracle upper bounds, patient-pairing permutation negative controls, label-blind external shift diagnostics (with exact McNemar test), and budgeted selective acquisition:
+
+```bash
+# Quick 2-second smoke run on built-in synthetic data
+python src/multimodal_audit_cli.py --demo
+
+# Audit your own patient-level OOF CSV (plus optional external cohort CSV)
+python src/multimodal_audit_cli.py --input my_oof.csv --task binary --fusion-cols F1,F2,F3,F4 --external my_ext.csv --out-json audit_report.json
+```
+
+### 3. Rebuild all manuscript tables, Figure 2, and supplementary tables
 
 On Windows (PowerShell):
 
@@ -79,6 +91,7 @@ All three manuscript tracks are regenerated from locked cohort/task-level CSVs i
 │   ├── build_sha256.py             # Generates SHA256SUMS.txt and provenance hashes
 │   ├── build_supplementary.py      # Generates supplementary.tex and S1-S8 CSVs
 │   ├── make_fig1_overview_refined.py # Generates editable vector Figure 1 (PDF/PNG/SVG)
+│   ├── multimodal_audit_cli.py     # Reusable CLI for multimodal fusion, shift & triage audits
 │   ├── recompute_primary_stats.py  # Authorized-server primary TCGA recomputation script
 │   └── verify_package_sha256.py    # Verifies every published file against SHA256SUMS.txt
 ├── source_inputs/                  # Locked cohort/task-level aggregate summary CSVs

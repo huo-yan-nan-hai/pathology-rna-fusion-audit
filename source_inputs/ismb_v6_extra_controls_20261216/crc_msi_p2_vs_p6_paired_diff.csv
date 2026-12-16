@@ -1,0 +1,2 @@
+﻿cohort,endpoint,n,budget,P2_delta_brier,P6_delta_brier,paired_diff_P2_minus_P6,ci95_low,ci95_high,p_one_sided_P2_gt_P6,p_two_sided,bootstrap_n
+TCGA-CRC,MSI,328,0.2,0.022153613386422098,0.004459569884147099,0.017694043502275,0.002915200513063485,0.03136332925591037,0.0092,0.0184,10000

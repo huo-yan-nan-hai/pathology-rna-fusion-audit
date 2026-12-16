@@ -24,6 +24,22 @@
       "path": "ismb_v5_rna_mlp_ablation_20261214/cptac_ucec_rank_mcnemar.csv",
       "sha256": "0cfabd8da23741d5cccf4f325f3d58cef5781abf33fc457e6409e14dd560b829"
     },
+    "r410_mad": {
+      "path": "ismb_v6_extra_controls_20261216/tcga_9endpoints_r410_mad_control.csv",
+      "sha256": "2011a9ef99807afecb1602da31c13390910bfade5b47e734618d1ec08e96d467"
+    },
+    "kirc_neg_ctrl": {
+      "path": "ismb_v6_extra_controls_20261216/kirc_grade_pairing_negative_control.csv",
+      "sha256": "4fe0660aaa949196d6bf6c275546264a25fd1cb2294fe62c85470c36699dea8e"
+    },
+    "crc_p2_p6_diff": {
+      "path": "ismb_v6_extra_controls_20261216/crc_msi_p2_vs_p6_paired_diff.csv",
+      "sha256": "d03e3d9b57d4b51c6b2bc46b2eb92990fdc7f313c541efa3eac8f9f7f081b561"
+    },
+    "cal_slope": {
+      "path": "ismb_v6_extra_controls_20261216/calibration_intercept_slope_summary.csv",
+      "sha256": "296f5b35b0d2d5201f3bb04de5c80dc749cefa20883f8228bff90a3a3f067ba5"
+    },
     "luad_negative_control": {
       "path": "manuscript_prep/ismb_v2_verified_20261129/luad_tmb_pairing_negative_control.csv",
       "sha256": "c32d3a844a0b9dcca2ad65d9ae667d704956f4032966f2cb497d4b8e7a976511"
@@ -67,6 +83,7 @@
   },
   "output_tables": {
     "S1": 36,
+    "S1B_r410_mad": 9,
     "S2A": 18,
     "S2B": 9,
     "S2C_posthoc_nonlinear_fullrna": 4,
@@ -74,10 +91,12 @@
     "S3A": 4,
     "S3B": 4,
     "S3C_cptac_per_model": 4,
+    "S3D_kirc_neg_ctrl": 4,
     "S4A": 5,
     "S4B": 10,
     "S4C_ucec_mcnemar": 2,
     "S5": 16,
+    "S5B_cal_slope": 4,
     "S6A_locked_binary": 20,
     "S6B_locked_TMB": 12,
     "S6C_posthoc_TMB_extension": 12,
