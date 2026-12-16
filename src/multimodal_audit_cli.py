@@ -1,29 +1,26 @@
 #!/usr/bin/env python3
-"""Reusable Multimodal Oncology Audit CLI.
+"""Lightweight Reusable Multimodal Oncology Audit CLI.
 
-Implements the five-part statistical audit protocol from:
+Implements a standalone, fixed-weight diagnostic version of the five-part statistical
+audit protocol from:
   "Does histology improve transcriptomic prediction? A six-cancer audit of
    multimodal fusion, threshold shift, and triage"
+
+Note: This CLI performs lightweight patient-level OOF diagnostics (fixed-weight convex
+blending, oracle bounds, permutation checks, shift diagnostics, and budgeted triage).
+Full manuscript fold-matched combiner refitting on inner_val and locked pan-cancer
+multiplicity families are run via the primary audit scripts in this repository.
 
 Given any patient-level out-of-fold (OOF) prediction CSV with columns:
   - y: ground-truth binary (0/1) or continuous target
   - pred_rna: expanded-view RNA-only baseline prediction
   - pred_he: histology-only (H&E) prediction
-  - pred_fusion: optional multimodal fusion prediction(s) (comma-separated via --fusion-cols)
-  - fold: optional outer-fold identifier (enables fold-matched permutation negative control)
-
-The CLI computes:
-  1. Paired patient-level bootstrap comparisons (candidate vs RNA baseline) with Holm adjustment
-     and add-one Monte Carlo zero-crossing resolution.
-  2. Zero-fit 50/50 blend and optimistic 101-point fixed-weight convex-blend Oracle upper bound.
-  3. Patient-pairing permutation negative control (matched H&E vs shuffled H&E convex blend).
-  4. Label-blind score-distribution shift & fixed-threshold operating-point audit (with optional
-     external cohort CSV and exact two-sided McNemar test when a paired comparator is supplied).
-  5. Fixed-budget selective RNA acquisition audit (within-bootstrap re-ranking vs analytic random).
+  - fusion columns: optional multimodal fusion prediction(s) (via --fusion-cols)
+  - fold: optional outer-fold identifier (if present, H&E permutation is stratified within fold)
 
 Usage examples:
   python src/multimodal_audit_cli.py --demo
-  python src/multimodal_audit_cli.py --input my_oof.csv --task binary --fusion-cols F1,F2,F3,F4 --out-dir audit_out
+  python src/multimodal_audit_cli.py --input my_oof.csv --task binary --fusion-cols F1,F2,F3,F4 --out-json audit_report.json
 """
 from __future__ import annotations
 
@@ -102,10 +99,11 @@ def audit_fusion_and_oracle(
     ix = bootstrap_indices(y, n_boot, seed, binary)
 
     # 1. Fusion models vs RNA baseline
+    missing_cols = [c for c in fusion_cols if c not in df.columns]
+    if missing_cols:
+        raise ValueError(f"Requested --fusion-cols not found in input CSV: {missing_cols}")
     rows = []
     for col in fusion_cols:
-        if col not in df.columns:
-            continue
         p = df[col].to_numpy(dtype=float)
         delta_i = (r - y) ** 2 - (p - y) ** 2
         boot = delta_i[ix].mean(axis=1)
@@ -139,11 +137,18 @@ def audit_fusion_and_oracle(
     oracle_loss = float(losses[best_i])
     oracle_rel_pct = float(100.0 * (rna_loss - oracle_loss) / rna_loss) if rna_loss > 0 else 0.0
 
-    # 3. Patient-pairing permutation negative control (shuffled H&E vs matched H&E at oracle_w)
+    # 3. Patient-pairing permutation negative control (fixed-weight oracle_w; within-fold if 'fold' column exists)
     rng = np.random.default_rng(seed + 777)
+    has_fold = "fold" in df.columns and df["fold"].notna().all()
+    fold_groups = [np.flatnonzero(df["fold"].to_numpy() == f) for f in pd.unique(df["fold"])] if has_fold else None
     shuf_losses = []
     for _ in range(n_perm):
-        h_perm = rng.permutation(h)
+        if fold_groups is not None:
+            h_perm = h.copy()
+            for g in fold_groups:
+                h_perm[g] = rng.permutation(h[g])
+        else:
+            h_perm = rng.permutation(h)
         shuf_losses.append(float(np.mean((convex_blend(h_perm, r, oracle_w, binary) - y) ** 2)))
 
     return {
@@ -156,6 +161,7 @@ def audit_fusion_and_oracle(
         "convex_oracle_w_he": oracle_w,
         "convex_oracle_loss": oracle_loss,
         "convex_oracle_rel_gain_pct": oracle_rel_pct,
+        "pairing_negative_control_mode": "within_fold_fixed_oracle_weight" if has_fold else "global_fixed_oracle_weight",
         "pairing_negative_control_shuffled_loss_mean": float(np.mean(shuf_losses)),
         "pairing_negative_control_shuffled_p025_p975": [
             float(np.quantile(shuf_losses, 0.025)),
@@ -295,7 +301,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--task", choices=["binary", "continuous"], default="binary")
     ap.add_argument("--fusion-cols", type=str, default="F1_blend,F2_concat", help="Comma-separated fusion columns.")
     ap.add_argument("--budgets", type=str, default="0.20,0.30", help="Comma-separated acquisition budgets.")
-    ap.add_argument("--n-boot", type=int, default=2000, help="Paired bootstrap replicates (10000 for publication runs).")
+    ap.add_argument("--n-boot", type=int, default=None, help="Paired bootstrap replicates (default: 10000; 2000 for --demo).")
     ap.add_argument("--n-perm", type=int, default=100, help="Patient-pairing permutation replicates.")
     ap.add_argument("--seed", type=int, default=20261216)
     ap.add_argument("--out-json", type=Path, default=None, help="Optional path to write full JSON audit report.")
@@ -306,17 +312,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         df = make_synthetic_demo_df(seed=args.seed)
         fusion_cols = ["F1_blend", "F2_concat"]
         binary = True
+        n_boot = args.n_boot if args.n_boot is not None else 2000
     else:
         if not args.input or not args.input.is_file():
             ap.error("Provide --input <oof.csv> or use --demo.")
         df = pd.read_csv(args.input)
         fusion_cols = [c.strip() for c in args.fusion_cols.split(",") if c.strip()]
         binary = args.task == "binary"
+        n_boot = args.n_boot if args.n_boot is not None else 10000
 
     budgets = [float(b.strip()) for b in args.budgets.split(",") if b.strip()]
     report = {
-        "fusion_and_oracle_audit": audit_fusion_and_oracle(df, fusion_cols, binary, args.n_boot, args.seed, args.n_perm),
-        "selective_acquisition_audit": audit_selective_acquisition(df, binary, budgets, args.n_boot, args.seed),
+        "fusion_and_oracle_audit": audit_fusion_and_oracle(df, fusion_cols, binary, n_boot, args.seed, args.n_perm),
+        "selective_acquisition_audit": audit_selective_acquisition(df, binary, budgets, n_boot, args.seed),
     }
     if args.external and args.external.is_file():
         df_ext = pd.read_csv(args.external)

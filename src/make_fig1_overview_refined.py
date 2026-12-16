@@ -181,9 +181,9 @@ b_cards = [
     (29.8, 10.2, "Truncated-view fusion",        "0/36 superior",
      ["4 multimodal architectures (~400 genes)", "Benchmarked vs. 2,000-gene RNA", "4/36 significantly worse after Holm"]),
     (18.2, 10.2, "Fold-matched full-RNA fusion", "0/18 superior",
-     ["Late stacking & residual combiners", "Same-fold validation (zero leakage)", "Convex oracle ≤ 1.5% on 6/9 endpoints"]),
+     ["Late stacking & residual combiners", "Same-fold validation (outer-test isolated)", "Convex oracle ≤ 1.5% on 6/9 endpoints"]),
     (6.6,  10.2, "Nonlinear full-RNA sensitivity", "0/4 superior",
-     ["Bottleneck 2,000-gene deep fusion", "Tested on KIRC grade & LUAD TMB", "No gain; concat MLP worsens LUAD TMB"]),
+     ["Bottleneck 2,000-gene deep fusion", "Tested on KIRC grade & LUAD TMB", "No Holm gain; concat MLP worsens LUAD"]),
 ]
 for cy, ch, title, badge, lines in b_cards:
     draw_rounded_box(bx_x, cy, bx_w, ch, COL_B["fill"], COL_B["border"], lw=1.15, r=1.0)

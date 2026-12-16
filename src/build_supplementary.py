@@ -448,12 +448,12 @@ s1b_rows = [[
     r.cancer, disp_endpoint(r.endpoint), str(int(r.n)), ("Brier" if r.metric == "Brier" else "MSE"),
     fnum(r.R1_pathway_loss), fnum(r.R410_MAD_loss), fnum(r.R2000_MAD_loss),
     f"{fsigned(r.gain_R410_over_R1_pathway)} ({float(r.rel_gain_R410_over_R1_pct):+.1f}%)",
-    fp(r.p_holm9_R410_vs_R1),
+    holm_pcell(r.p_holm9_R410_vs_R1, r.p_two_R410_vs_R1, 9, True),
     f"{fsigned(r.gain_R2000_over_R410)} ({float(r.rel_gain_R2000_over_R410_pct):+.1f}%)",
-    fp(r.p_holm9_R2000_vs_R410),
+    holm_pcell(r.p_holm9_R2000_vs_R410, r.p_two_R2000_vs_R410, 9, True),
 ] for r in s1b.itertuples(index=False)]
 parts.append(make_longtable(
-    r"Table S1B. Matched-dimension 410-gene MAD elastic-net control ($R_{410\text{-}\mathrm{MAD}}$) across all nine TCGA endpoints, disentangling gene dimension (410 vs.\ 2,000 MAD) from gene selection (pathway $R1$ vs.\ 410 MAD). Against $R_{410\text{-}\mathrm{MAD}}$, truncated fusions $F1$--$F4$ achieved 0/36 Holm-36 superiority (1/36 significantly worse).",
+    r"Table S1B. Matched-dimension 410-gene MAD elastic-net control ($R_{410\text{-}\mathrm{MAD}}$) across all nine TCGA endpoints, disentangling gene dimension (410 vs.\ 2,000 MAD) from gene selection (pathway $R1$ vs.\ 410 MAD). Against $R_{410\text{-}\mathrm{MAD}}$, truncated fusions $F1$--$F4$ achieved 0/36 Holm-36 superiority (1/36 significantly worse). Two-sided zero-crossing bootstrap $p$ values use add-one Holm-9 resolution ($<0.0018$ for $B=10{,}000$).",
     ["Cancer", "Endpt", "n", "Met.", r"$R1_{\mathrm{path}}$", r"$R_{410\text{-}\mathrm{MAD}}$", "$R_{2000}$", r"$R_{410}$ vs.\ $R1$", "Holm-9", r"$R_{2000}$ vs.\ $R_{410}$", "Holm-9"],
     s1b_rows, [0.065,0.055,0.045,0.055,0.085,0.095,0.085,0.160,0.075,0.160,0.075]))
 parts.append(make_longtable(
